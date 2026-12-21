@@ -111,8 +111,14 @@
     color: var(--strong);
   }
 
-  .sidebar-meta {
+  .sidebar-bottom {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sidebar-meta {
     color: var(--dim);
     font-size: 10px;
     line-height: 1.5;
@@ -248,6 +254,33 @@
   #playoffs-view,
   #alltime-view {
     padding-top: 16px;
+  }
+
+  #losers-view {
+    overflow: auto;
+    padding-top: 16px;
+  }
+
+  #losers-table {
+    width: min(100%, 1050px);
+    min-width: 560px;
+  }
+
+  #losers-table th { cursor: default; }
+  #losers-table th, #losers-table td {
+    text-align: left;
+    width: auto;
+  }
+  #losers-table th:first-child, #losers-table td:first-child { width: 70px; }
+  #losers-table th:nth-child(2), #losers-table td:nth-child(2) { width: 130px; }
+  #losers-table th:nth-child(3), #losers-table td:nth-child(3) {
+    white-space: normal;
+  }
+  #losers-table th:nth-child(4), #losers-table td:nth-child(4) { width: 90px; }
+  #losers-table th:last-child, #losers-table td:last-child {
+    width: 34%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   #playoff-table {
@@ -587,6 +620,7 @@
       margin-top: 20px;
       gap: 10px;
     }
+    .sidebar-bottom { margin-top: 16px; }
     .sidebar-meta { display: none; }
     .main { min-height: 650px; }
     .view { overflow: auto; }
@@ -627,10 +661,15 @@
       <button class="nav-btn" data-view="h2h-view" data-title="Head-to-Head">[ HEAD-TO-HEAD ]</button>
     </nav>
 
-    <div class="sidebar-meta">
-      ESPN LEAGUE 530294<br>
-      ARCHIVE 2010-2025<br>
-      NAUGHTYBOYZ FOREVER
+    <div class="sidebar-bottom">
+      <nav aria-label="Last place history">
+        <button class="nav-btn" data-view="losers-view" data-title="Losers">[ LOSERS ]</button>
+      </nav>
+      <div class="sidebar-meta">
+        ESPN LEAGUE 530294<br>
+        ARCHIVE 2010-2025<br>
+        NAUGHTYBOYZ FOREVER
+      </div>
     </div>
   </aside>
 
@@ -753,6 +792,23 @@
       <div class="footnote">
         PLAYOFF SERIES FROM THE EARLY YEARS COUNT AS ONE MATCHUP, USING ESPN'S AGGREGATE SERIES SCORE.
       </div>
+    </section>
+
+    <section id="losers-view" class="view">
+      <div class="hint">LAST PLACE IN THE REGULAR SEASON // 2010-2026</div>
+      <div id="losers-loading" role="status">READING ARCHIVES...</div>
+      <table id="losers-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">YEAR</th>
+            <th scope="col">MANAGER</th>
+            <th scope="col">TEAM</th>
+            <th scope="col">RECORD</th>
+            <th scope="col">PUNISHMENT</th>
+          </tr>
+        </thead>
+        <tbody id="losers-rows"></tbody>
+      </table>
     </section>
   </main>
 </div>
@@ -1122,7 +1178,80 @@ function liveManagerName(member) {
   return fullName || display || "Unknown";
 }
 
-async function addLiveHeadToHeadGames(games) {
+// Add commissioner-confirmed punishments here, keyed by season.
+const LOSER_PUNISHMENTS = {};
+const CONFIRMED_2026_LOSER = {
+  year: 2026,
+  manager: "Michele",
+  team: "",
+  wins: 4,
+  losses: 10,
+  ties: 0
+};
+
+function seasonLoser(year, data) {
+  // The archived ESPN playoffSeed represents pre-playoff seeding for every
+  // team, including non-qualifiers. Do not use rankCalculatedFinal.
+  const teams = (data.teams || []).filter(function(team) {
+    return Number(team.playoffSeed) > 0 && team.record && team.record.overall;
+  });
+  if (!teams.length) return null;
+  const team = teams.reduce(function(last, candidate) {
+    return Number(candidate.playoffSeed) > Number(last.playoffSeed) ? candidate : last;
+  });
+  const ownerId = team.primaryOwner || (team.owners && team.owners[0]);
+  const member = (data.members || []).find(function(member) { return member.id === ownerId; });
+  const realName = member
+    ? ((member.firstName || "") + " " + (member.lastName || "")).trim() || member.displayName || "Unknown"
+    : "Unknown";
+  const record = team.record.overall;
+  return {
+    year: year,
+    manager: displayManagerName(realName),
+    team: team.name || ((team.location || "") + " " + (team.nickname || "")).trim(),
+    wins: Number(record.wins || 0),
+    losses: Number(record.losses || 0),
+    ties: Number(record.ties || 0)
+  };
+}
+
+function renderLosers(losers) {
+  const body = document.getElementById("losers-rows");
+  body.textContent = "";
+  losers.slice().sort(function(a, b) { return b.year - a.year; }).forEach(function(loser) {
+    const row = document.createElement("tr");
+    const record = loser.wins + "-" + loser.losses + (loser.ties ? "-" + loser.ties : "");
+    [loser.year, loser.manager, loser.team || "—", record, LOSER_PUNISHMENTS[loser.year] || ""]
+      .forEach(function(value, index) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        if (index === 1) cell.className = "manager";
+        row.appendChild(cell);
+      });
+    body.appendChild(row);
+  });
+  document.getElementById("losers-loading").hidden = true;
+  document.getElementById("losers-table").hidden = false;
+}
+
+function updateLiveLoserTeamName(data, losers) {
+  const current = losers.find(function(loser) { return loser.year === LIVE_SEASON; });
+  if (!current) return;
+  const members = {};
+  (data.members || []).forEach(function(member) {
+    members[member.id] = liveManagerName(member);
+  });
+  const team = (data.teams || []).find(function(team) {
+    const owner = team.primaryOwner || (team.owners && team.owners[0]);
+    return members[owner] === current.manager;
+  });
+  if (team) {
+    current.team = team.name || ((team.location || "") + " " + (team.nickname || "")).trim();
+    renderLosers(losers);
+  }
+}
+
+async function addLiveHeadToHeadGames(games, losers) {
   try {
     const response = await fetch(LIVE_URL);
 
@@ -1131,6 +1260,7 @@ async function addLiveHeadToHeadGames(games) {
     }
 
     const data = await response.json();
+    if (losers) updateLiveLoserTeamName(data, losers);
     const members = {};
 
     (data.members || []).forEach(function(member) {
@@ -1343,6 +1473,7 @@ async function buildSite() {
   const managers = {};
   const playoffManagers = {};
   const champions = [];
+  const losers = [];
   const allGames = [];
 
   function getPlayoffManager(name) {
@@ -1375,6 +1506,8 @@ async function buildSite() {
 
     years.forEach(function(year) {
       const data = archive[year];
+      const loser = seasonLoser(year, data);
+      if (loser) losers.push(loser);
       const members = {};
 
       (data.members || []).forEach(function(member) {
@@ -1616,10 +1749,13 @@ async function buildSite() {
       });
     });
 
+    losers.push({ ...CONFIRMED_2026_LOSER });
+    renderLosers(losers);
+
     headToHeadGames = allGames.slice();
 
     headToHeadLiveLoaded =
-      await addLiveHeadToHeadGames(headToHeadGames);
+      await addLiveHeadToHeadGames(headToHeadGames, losers);
 
     const h2hStatus = document.getElementById("h2h-status");
     h2hStatus.textContent = headToHeadLiveLoaded
@@ -2115,6 +2251,11 @@ async function buildSite() {
     const loading = document.getElementById("loading");
     loading.className = "error";
     loading.textContent = "ERROR: " + error.message;
+    const losersLoading = document.getElementById("losers-loading");
+    if (!losersLoading.hidden) {
+      losersLoading.className = "error";
+      losersLoading.textContent = "ERROR: " + error.message;
+    }
   }
 }
 
