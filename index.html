@@ -795,7 +795,7 @@
     </section>
 
     <section id="losers-view" class="view">
-      <div class="hint">LAST PLACE IN THE REGULAR SEASON // 2010-2026</div>
+      <div class="hint">REGULAR-SEASON LAST PLACE + LEAGUE-DESIGNATED LOSERS // 2010-2026</div>
       <div id="losers-loading" role="status">READING ARCHIVES...</div>
       <table id="losers-table" hidden>
         <thead>
@@ -1232,10 +1232,10 @@ function seasonLoser(year, data) {
 function renderLosers(losers) {
   const body = document.getElementById("losers-rows");
   body.textContent = "";
-  losers.slice().sort(function(a, b) { return b.year - a.year; }).forEach(function(loser) {
+  losers.slice().sort(function(a, b) { return b.year - a.year || Number(Boolean(a.punishment)) - Number(Boolean(b.punishment)); }).forEach(function(loser) {
     const row = document.createElement("tr");
     const record = loser.wins + "-" + loser.losses + (loser.ties ? "-" + loser.ties : "");
-    [loser.year, loser.manager, loser.team || "—", record, LOSER_PUNISHMENTS[loser.year] || ""]
+    [loser.year, loser.manager, loser.team || "—", record, loser.punishment || LOSER_PUNISHMENTS[loser.year] || ""]
       .forEach(function(value, index) {
         const cell = document.createElement("td");
         cell.textContent = value;
@@ -1487,7 +1487,10 @@ async function buildSite() {
   const managers = {};
   const playoffManagers = {};
   const champions = [];
-  const losers = [];
+  const losers = [
+    // Additional league-designated loser, separate from regular-season last place.
+    { year: 2015, manager: "Ernie", team: "Aijuswana Luck", wins: 5, losses: 8, ties: 0, punishment: "Banishment" }
+  ];
   const allGames = [];
 
   function getPlayoffManager(name) {
