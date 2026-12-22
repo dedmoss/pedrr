@@ -16,21 +16,21 @@
       names: [history.name, "Archive"],
       copy: timmy
         ? "Parting shots. Timmy.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record and a 2024 Busch Bowl appearance. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
-        : "And Vos.\n\nHe looked like a contender all season. Then the quarterfinals arrived.\n\nThrough 2025, he had ten playoff wins and one Busch Bowl title. Experience is useful. Unfortunately, the bracket does not award points for being a credible threat in October.\n\nThe live quarterfinal result is currently unavailable.",
+        : "And Vos.\n\nHe looked like a contender all season. Then the quarterfinals arrived.\n\nThrough 2025, he had ten playoff wins and one pink tank. Experience is useful. Unfortunately, the bracket does not award points for being a credible threat in October.\n\nThe live quarterfinal result is currently unavailable.",
       rows: [["REGULAR SEASON TO 2025", history.regularWins + "–" + history.regularLosses + (history.regularTies ? "–" + history.regularTies : ""), "—"], ["PLAYOFFS TO 2025", history.playoffWins + "–" + history.playoffLosses, "—"]],
       source: { provider: "PEDRR ESPN archives and commissioner-confirmed elimination", through: 2025, liveResultAvailable: false }
     };
   }
-  const DRAFTS = {
+  const MATCHUPS = {
     moss: {
       names: ["CMSH", "David"],
-      intro: "Moss Bowl XXXI. CMSH drafted Christian McCaffrey fifth. David drafted James Cook eighth.",
-      rows: [["DRAFT SLOT", "#5", "#8"], ["FIRST PICK", "Christian McCaffrey", "James Cook"]]
+      title: "Moss Bowl XXXI.",
+      story: "CMSH chose Christian McCaffrey over James Cook. Cook landed with David. That choice could decide this matchup. The draft has requested a follow-up meeting."
     },
     bulge: {
       names: ["Randy", "Matt"],
-      intro: "The Battle of the Bulge. Randy drafted Ja’Marr Chase third. Matt took Jahmyr Gibbs first.",
-      rows: [["DRAFT SLOT", "#3", "#1"], ["FIRST PICK", "Ja’Marr Chase", "Jahmyr Gibbs"]]
+      title: "The Battle of the Bulge.",
+      story: "Matt built his season around Jahmyr Gibbs. Mung would like to thank himself."
     }
   };
   const ALIASES = {
@@ -58,13 +58,13 @@
   }
 
   function draft(key) {
-    const matchup = DRAFTS[key];
+    const matchup = MATCHUPS[key];
     if (!matchup) throw new Error("Unknown semifinal matchup.");
     return {
       names: matchup.names.slice(),
-      copy: matchup.intro + "\n\nLive season records are unavailable.",
-      rows: matchup.rows.map(function (row) { return row.slice(); }),
-      source: { provider: "User-supplied draft image", season: YEAR, scope: "Draft order and first-round selections" }
+      copy: matchup.title + "\n\n" + matchup.story + "\n\nLive season records are unavailable.",
+      rows: [["2026 NUMBERS", "Unavailable", "Unavailable"]],
+      source: { provider: "Commissioner-confirmed matchup context", season: YEAR, scope: "Semifinal matchup story" }
     };
   }
 
@@ -190,7 +190,8 @@
       const records = sameRecord
         ? "Both " + (finished ? "finished " : "are ") + recordText(left.record) + "."
         : leftName + (finished ? " finished " : " is ") + recordText(left.record) + ". " + rightName + (finished ? " finished " : " is ") + recordText(right.record) + ".";
-      let copy = DRAFTS[key].intro + "\n\n" + records + "\n\n";
+      let copy = MATCHUPS[key].title + "\n\n" +
+        (key === "bulge" ? MATCHUPS[key].story + "\n\n" : "") + records + "\n\n";
       const difference = Math.abs(left.pointsPerGame - right.pointsPerGame);
       if (difference < 0.005) {
         copy += "They are level on regular-season scoring, at " + left.pointsPerGame.toFixed(2) + " points per game.";
@@ -201,11 +202,12 @@
         if (key === "bulge" && left.games === right.games && totalDifference < 10) {
           copy += "Across " + left.games + " weeks, " + leader.name + " outscored " + other.name + " by " + totalDifference.toFixed(2) + " points. A statistical landslide, if you are an ant.";
         } else if (sameRecord) {
-          copy += leader.name + " averaged " + difference.toFixed(2) + " more points per game. Same record. Different operating systems.";
+          copy += leader.name + " outscored " + other.name + " by " + totalDifference.toFixed(2) + " points. Same record. Different operating systems.";
         } else {
           copy += leader.name + " averaged " + difference.toFixed(2) + " more points per game. The records tell one story. The scoring tells another.";
         }
       }
+      if (key === "moss") copy += "\n\n" + MATCHUPS[key].story;
       return { names: [leftName, rightName], copy: copy, rows: rows };
     }
 
@@ -306,7 +308,7 @@
             (scoringRank !== null ? ", with the number " + scoringRank + " scoring team." : ". A season-long contender.") +
             "\n\nThen " + loss.opponent + " won their quarterfinal, " + loss.opponentScore.toFixed(2) + " to " + loss.score.toFixed(2) +
             ". A whole season looking dangerous. One afternoon becoming available for holiday plans." +
-            "\n\nHe already has a Busch Bowl title. That does not make this exit feel any less rude.";
+            "\n\nHe already has a pink tank. That does not make this exit feel any less rude.";
           if (scoringRank !== null) rows.push(["2026 SCORING RANK", "#" + scoringRank, opponentRank === null ? "—" : "#" + opponentRank]);
         }
         result[key] = {

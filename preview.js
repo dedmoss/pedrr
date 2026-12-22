@@ -9,11 +9,10 @@
   const endReplay = document.getElementById("preview-end-replay");
   const tab = document.querySelector('[data-view="semifinals-preview-view"]');
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const transitionTime = 1200;
-  const sceneDuration = 290000 / (stages.length - 1) - transitionTime;
+  const transitionTime = 400;
   let index = 0, chars = [], pos = 0, timer = null, running = false;
   let phase = "idle", pending = null, deadline = 0, remaining = 0;
-  let speechTime = 0, generation = 0, seasonData = null, seasonError = null, seasonPromise = null;
+  let generation = 0, seasonData = null, seasonError = null, seasonPromise = null;
 
   function clear() { if (timer !== null) clearTimeout(timer); timer = null; }
   function schedule(fn, ms) {
@@ -41,9 +40,6 @@
     const stage = stages[index];
     const typed = stage.querySelector(".preview-typed");
     chars = Array.from(stage.querySelector(".preview-ghost").textContent);
-    speechTime = 650 + chars.reduce(function(total, char, i) {
-      return total + characterDelay(char, i + 1, chars);
-    }, 0);
     pos = 0; typed.textContent = ""; typed.classList.add("typing");
     phase = "typing"; update();
     if (reduced.matches) completeText();
@@ -60,8 +56,9 @@
       loadPoll(); return;
     }
     phase = "holding";
-    // Spread about five minutes across the story, with the final ballot untimed.
-    const hold = reduced.matches ? sceneDuration : Math.max(12000, sceneDuration - speechTime);
+    // The opener moves on immediately; tables get time to be read.
+    const readingTime = stage.querySelector(".preview-table-wrap table") ? 10000 : 1600;
+    const hold = index === 0 ? 400 : reduced.matches ? Math.max(readingTime, chars.length * 35) : readingTime;
     schedule(advance, hold); update();
   }
   function type() {
@@ -69,7 +66,8 @@
     if (pos >= chars.length) { completeText(); return; }
     const char = chars[pos++];
     stages[index].querySelector(".preview-typed").textContent += char;
-    schedule(type, characterDelay(char, pos, chars));
+    if (pos === chars.length) completeText();
+    else schedule(type, characterDelay(char, pos, chars));
   }
   function cell(tag, value, scope) {
     const el = document.createElement(tag); el.textContent = value;
@@ -81,7 +79,7 @@
     const wrap = stage.querySelector(".preview-table-wrap");
     wrap.replaceChildren();
     const table = document.createElement("table");
-    const tableLabel = data.tableLabel || (["timmy", "vos"].includes(stage.dataset.season) ? "PARTING SHOTS" : data.source?.scope === "Draft order and first-round selections" ? "2026 DRAFT" : "2026 REGULAR SEASON");
+    const tableLabel = data.tableLabel || (["timmy", "vos"].includes(stage.dataset.season) ? "PARTING SHOTS" : "2026 REGULAR SEASON");
     table.setAttribute("aria-label", data.names.join(" vs ") + " · " + tableLabel.toLowerCase());
     const head = document.createElement("thead"), header = document.createElement("tr");
     header.append(cell("th", tableLabel, "col"));
