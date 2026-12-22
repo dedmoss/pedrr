@@ -58,7 +58,7 @@
     phase = "holding";
     // The opener moves on immediately; tables get time to be read.
     const readingTime = stage.querySelector(".preview-table-wrap table") ? 10000 : 1600;
-    const hold = index === 0 ? 400 : reduced.matches ? Math.max(readingTime, chars.length * 35) : readingTime;
+    const hold = reduced.matches ? Math.max(readingTime, chars.length * 35) : index === 0 ? 400 : readingTime;
     schedule(advance, hold); update();
   }
   function type() {
@@ -217,8 +217,8 @@
     pollStatus.textContent = "Prediction recorded. The naughtyboyz have been consulted.";
     pollResults.replaceChildren();
     const results = data.results;
-    [["Moss Bowl XXXI", "moss", [["doug", "CMSH"], ["david", "David"]]],
-     ["The Battle of the Bulge", "bulge", [["randy", "Randy"], ["matt", "Matt"]]]].forEach(function(matchup) {
+    [["The Battle of the Bulge", "bulge", [["randy", "Randy"], ["matt", "Matt"]]],
+     ["Moss Bowl XXXI", "moss", [["doug", "CMSH"], ["david", "David"]]]].forEach(function(matchup) {
       const group = document.createElement("div"); group.className = "poll-result-group";
       const title = document.createElement("p"); title.className = "poll-matchup"; title.textContent = matchup[0]; group.append(title);
       matchup[2].forEach(function(candidate) {
