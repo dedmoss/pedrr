@@ -645,65 +645,61 @@
     #leaderboard-view, #playoffs-view, #alltime-view { overflow-x: auto; }
   }
 
+
   .semifinal-nav { margin-top: auto; }
-  .semifinal-nav .nav-btn { color: var(--accent); }
-  #semifinals-preview-view { overflow-y: auto; overflow-x: hidden; padding-right: 14px; }
-  .preview-shell { max-width: 940px; margin: 0 auto; padding: 2px 0 48px; }
-  .preview-controls { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .semifinal-nav .nav-btn { color: var(--accent); font-size: 14px; }
+  #semifinals-preview-view { overflow: auto; }
+  #semifinals-preview-view.active { display: flex; }
+  .preview-shell { width: min(100%, 820px); margin: 0 auto; display: flex; flex-direction: column; min-height: 100%; padding: 12px 8px 20px; }
+  .preview-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--secondary); border-bottom: 1px solid var(--line); padding: 8px 0 12px; }
   .preview-controls button { color: var(--secondary); background: transparent; border: 0; padding: 4px 0; cursor: pointer; font-size: 11px; }
   .preview-controls button:hover, .preview-controls button:focus-visible { color: var(--accent); }
-  #preview-progress { margin-right: auto; font-size: 11px; color: var(--secondary); }
+  .preview-controls button:disabled { opacity: .35; cursor: default; }
+  #preview-progress { margin-right: auto; font-size: 11px; }
   .preview-stage[hidden] { display: none !important; }
-  .preview-stage { border-bottom: 1px solid var(--row-line); padding: 34px 0; scroll-margin-top: 60px; }
-  .preview-stage.is-revealing { animation: preview-enter .7s cubic-bezier(.2,.7,.2,1) both; }
-  .preview-stage.is-revealing .preview-score { animation: preview-score-in .8s .15s both; }
-  .preview-stage.is-revealing h1, .preview-stage.is-revealing h2 { animation: preview-headline .9s .1s both; }
-  .preview-stage.is-revealing p, .preview-stage.is-revealing .preview-table-wrap { animation: preview-enter .65s .28s both; }
-  @keyframes preview-headline { from { opacity:0; clip-path: inset(0 100% 0 0); } to { opacity:1; clip-path: inset(0 0 0 0); } }
-  @keyframes preview-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes preview-score-in { from { opacity: .2; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  .preview-kicker { color: var(--accent); font-weight: 700; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 12px; }
-  .preview-stage h1 { color: var(--strong); margin: 0 0 16px; font-size: clamp(34px, 5vw, 70px); line-height: .98; text-transform: uppercase; letter-spacing: -.06em; }
-  .preview-stage h2 { color: var(--strong); margin: 0 0 14px; font-size: clamp(23px, 3vw, 37px); line-height: 1.08; letter-spacing: -.035em; }
-  .preview-stage h3 { color: var(--strong); font-size: 16px; margin: 0 0 10px; }
-  .preview-stage p { font-size: 14px; color: var(--text); line-height: 1.7; max-width: 740px; margin: 12px 0 0; }
-  .preview-stage strong { color: var(--strong); }
-  .preview-duel { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 14px; margin: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
-  .preview-team { min-width: 0; }
-  .preview-team:last-child { text-align: right; }
-  .preview-team small { color: var(--secondary); font-size: 11px; display: block; margin-bottom: 8px; }
-  .preview-team-name { font-weight: bold; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
-  .preview-score { font-size: clamp(30px, 6vw, 66px); font-weight: 700; color: var(--strong); font-variant-numeric: tabular-nums; letter-spacing: -.07em; line-height: 1.05; }
-  .preview-score.won { color: var(--green); }
+  .preview-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 0 30px; }
+  .preview-stage.is-revealing { animation: preview-enter .45s ease both; }
+  .preview-stage.is-leaving { animation: preview-exit .45s ease both; }
+  @keyframes preview-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes preview-exit { from { opacity: 1; } to { opacity: 0; } }
+  .preview-kicker { color: var(--accent); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 20px; }
+  .preview-stage h1 { color: var(--strong); margin: 0 0 25px; font-size: clamp(32px, 5.6vw, 68px); line-height: 1.02; text-transform: uppercase; letter-spacing: -.065em; }
+  .preview-stage h2 { color: var(--strong); margin: 0 0 22px; font-size: clamp(27px, 4vw, 48px); line-height: 1.06; letter-spacing: -.045em; }
+  .preview-narrator { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .12em; margin: 0 0 10px; }
+  .preview-copy { display: grid; color: var(--text); font-size: clamp(17px, 2vw, 25px); line-height: 1.65; max-width: 780px; margin: 0 0 18px; white-space: pre-wrap; }
+  .preview-copy > span { grid-area: 1/1; }
+  .preview-ghost { visibility: hidden; }
+  .preview-typed { color: var(--strong); overflow-wrap: anywhere; }
+  .preview-typed.typing::after { content: "▌"; display: inline; color: var(--accent); animation: preview-cursor 1s steps(2,start) infinite; }
+  @keyframes preview-cursor { to { visibility: hidden; } }
+  .preview-scores { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; margin: 8px 0 14px; }
+  .preview-scores > div:last-child { text-align: right; }
+  .preview-score { display: block; color: var(--strong); font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(37px,6vw,70px); line-height: 1.1; letter-spacing: -.075em; }
+  .preview-score.winner { color: var(--green); }
   .preview-score.doug { color: var(--accent); }
-  .preview-vs { color: var(--dim); font-weight: 700; font-size: 13px; text-align: center; }
-  .preview-record { display: grid; gap: 10px; margin: 18px 0; }
-  .preview-bar-label { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 12px; }
-  .preview-bar { display: flex; height: 8px; margin-top: 6px; border-radius: 2px; overflow: hidden; background: var(--row-line); }
-  .preview-bar > i { display: block; background: var(--accent); }
-  .preview-bar > b { display: block; background: var(--green); }
-  .preview-table-wrap { overflow-x: auto; margin-top: 16px; }
-  .preview-stage table { width: 100%; min-width: 490px; font-size: 12px; }
-  .preview-stage th, .preview-stage td { width: auto !important; cursor: default; padding: 11px 8px; text-align: right; }
+  .preview-score-label { color: var(--secondary); font-size: 12px; text-transform: uppercase; }
+  .preview-score-vs { color: var(--dim); font-size: 14px; }
+  .preview-reveal { visibility: hidden; opacity: 0; }
+  .preview-reveal.revealed { visibility: visible; animation: preview-enter .45s ease both; opacity: 1; }
+  .preview-table-wrap { overflow-x: auto; margin: 8px 0 18px; }
+  .preview-stage table { width: 100%; min-width: 360px; font-size: 13px; }
+  .preview-stage th, .preview-stage td { width: auto !important; cursor: default; padding: 10px 8px; text-align: right; }
   .preview-stage th:nth-child(-n+2), .preview-stage td:nth-child(-n+2) { text-align: left; }
-  .preview-stage .preview-win { color: var(--green); font-weight: bold; }
-  .preview-stage .preview-current td { color: var(--accent); }
-  .preview-stage .preview-note { font-size: 11px; color: var(--secondary); }
-  .preview-storylines { margin: 12px 0 0; padding: 0 0 0 20px; color: var(--text); line-height: 1.7; font-size: 14px; }
-  .preview-storylines li { padding: 4px 0; }
-  .preview-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
-  .preview-split > div { border-top: 1px solid var(--line); padding-top: 14px; }
+  .preview-stage .preview-win { color: var(--green); font-weight: 700; }
+  .preview-records { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; border-top: 1px solid var(--line); padding-top: 13px; }
+  .preview-records span { display: block; font-size: 11px; color: var(--secondary); margin-bottom: 6px; }
+  .preview-records strong { color: var(--strong); display: block; font-size: clamp(20px,3vw,30px); }
+  .preview-note { color: var(--secondary); font-size: 11px; line-height: 1.5; margin: 12px 0 0; }
+  .preview-end-replay { align-self: flex-start; font: inherit; font-size: 13px; padding: 12px 16px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; margin-top: 12px; }
   @media (max-width: 850px) {
     .semifinal-nav { margin-top: 16px; }
-    #semifinals-preview-view { padding-right: 0; }
-    .preview-split { grid-template-columns: 1fr; }
-    .preview-stage { padding: 28px 0; }
+    .preview-shell { min-height: 550px; padding: 8px 0; }
+    .preview-stage { padding: 20px 0; }
     .preview-controls { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .preview-stage.is-revealing, .preview-stage.is-revealing * { animation: none !important; }
+    .preview-stage.is-revealing, .preview-stage.is-leaving, .preview-stage * { animation: none !important; }
   }
-
 </style>
 </head>
 <body>
@@ -874,19 +870,16 @@
         <tbody id="losers-rows"></tbody>
       </table>
     </section>
-<section id="semifinals-preview-view" class="view" aria-label="Semi Finals Preview"><div class="preview-shell"><div class="preview-controls"><span id="preview-progress" role="status">SEMIFINALS PREVIEW</span><button type="button" id="preview-pause">[ PAUSE ]</button><button type="button" id="preview-show-all">[ SHOW ALL ]</button><button type="button" id="preview-replay">[ REPLAY ]</button></div><article class="preview-stage" data-delay="3300"><div class="preview-kicker">2026 Busch League postseason · Week 16</div><h1>Four remain.<br>Two advance.</h1><p>Two rematches. Five championship-bracket meetings between the two sets of semifinalists. CMSH and Matt are both still searching for their first championship-bracket victory against their respective semifinal opponent.</p><div class="preview-split"><div><div class="preview-kicker">Semifinal 01</div><h3>CMSH vs David</h3><p>Moss Bowl XXXI</p></div><div><div class="preview-kicker">Semifinal 02</div><h3>Randy vs Matt</h3><p>A Busch Bowl rematch.</p></div></div></article>
-<article class="preview-stage" data-delay="4200"><div class="preview-kicker">Semifinal 01 · Moss Bowl XXXI</div><h2>Brother against brother.</h2><div class="preview-duel"><div class="preview-team"><small>CMSH</small><div class="preview-team-name">CHAMPIONSHIP BRACKET</div><div class="preview-score doug">0</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>DAVID</small><div class="preview-team-name">CHAMPIONSHIP BRACKET</div><div class="preview-score won">3</div></div></div><p><strong>Every previous championship-bracket meeting was a semifinal.</strong> In 2010, 2019 and 2025, David sent CMSH home.</p></article>
-<article class="preview-stage" data-delay="5500"><div class="preview-kicker">Moss Bowl III · 2010 semifinal</div><h2>The inaugural playoff heartbreak.</h2><div class="preview-duel"><div class="preview-team"><small>#1 SEED · CMSH</small><div class="preview-team-name">NY Football Yankees</div><div class="preview-score doug">176</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>#4 SEED · DAVID</small><div class="preview-team-name">Crenshaw Tigerkittens</div><div class="preview-score won">185</div></div></div><div class="preview-table-wrap"><table><thead><tr><th scope="col">LEG</th><th scope="col">CMSH</th><th scope="col">DAVID</th><th scope="col">MARGIN</th></tr></thead><tbody><tr><td>Week 14</td><td>85</td><td><span class="preview-win">118</span></td><td>33</td></tr><tr><td>Week 15</td><td><span class="preview-win">91</span></td><td>67</td><td>24</td></tr><tr><td>Aggregate</td><td>176</td><td><span class="preview-win">185</span></td><td>9</td></tr></tbody></table></div><p>CMSH nearly erased a 33-point deficit in the second leg, but came up nine points short. David defeated Vos in the inaugural Busch Bowl. CMSH finished third.</p></article>
-<article class="preview-stage" data-delay="5000"><div class="preview-kicker">Moss Bowl XX · 2019 semifinal</div><h2>Another bye. Another heartbreak.</h2><div class="preview-duel"><div class="preview-team"><small>#2 SEED · CMSH</small><div class="preview-team-name">Harry and the Hendersons</div><div class="preview-score doug">102.66</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>#3 SEED · DAVID</small><div class="preview-team-name">The Constant Gardner</div><div class="preview-score won">118.98</div></div></div><p>Coming off a first-round bye, CMSH lost despite being the higher seed. David lost the Busch Bowl to Michele. CMSH finished fourth after losing the third-place game to Geoff by 0.44 points.</p></article>
-<article class="preview-stage" data-delay="4800"><div class="preview-kicker">Moss Bowl XXIX · 2025 semifinal</div><h2>Last year's semifinal.</h2><div class="preview-duel"><div class="preview-team"><small>#3 SEED · CMSH</small><div class="preview-team-name">Ka'imi By Your Name</div><div class="preview-score doug">103.46</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>#2 SEED · DAVID</small><div class="preview-team-name">4chane</div><div class="preview-score won">124.00</div></div></div><p>David's largest championship-bracket margin in the rivalry: 20.54 points. He lost the Busch Bowl to Geoff. CMSH beat Trevor to finish third.</p></article>
-<article class="preview-stage" data-delay="7000"><div class="preview-kicker">Moss Bowl · Complete postseason history</div><h2>Three shots at the title bracket. Three defeats.</h2><div class="preview-table-wrap"><table><thead><tr><th scope="col">BOWL</th><th scope="col">YEAR / ROUND</th><th scope="col">CMSH</th><th scope="col">DAVID</th><th scope="col">MARGIN</th></tr></thead><tbody><tr><td>III</td><td>2010 semifinal</td><td>176.00</td><td><span class="preview-win">185.00</span></td><td>9.00</td></tr><tr><td>VI</td><td>2011 consolation</td><td>165.00</td><td><span class="preview-win">191.00</span></td><td>26.00</td></tr><tr><td>XX</td><td>2019 semifinal</td><td>102.66</td><td><span class="preview-win">118.98</span></td><td>16.32</td></tr><tr><td>XXIV</td><td>2022 consolation</td><td><span class="preview-win">81.84</span></td><td>63.10</td><td>18.74</td></tr><tr><td>XXV</td><td>2022 consolation</td><td>76.18</td><td><span class="preview-win">82.08</span></td><td>5.90</td></tr><tr><td>XXIX</td><td>2025 semifinal</td><td>103.46</td><td><span class="preview-win">124.00</span></td><td>20.54</td></tr><tr class="preview-current"><td>XXXI</td><td>2026 semifinal</td><td>TBD</td><td>TBD</td><td>—</td></tr></tbody></table></div><p>CMSH’s only postseason win over David came in the 2022 consolation bracket after being eliminated from title contention by 0.02 points.</p><p class="preview-note">2010 and 2011 playoff matchups were two-week series; totals are ESPN’s aggregate points. Consolation games count toward Moss Bowl numbering, not championship-bracket records.</p></article>
-<article class="preview-stage" data-delay="6200"><div class="preview-kicker">Moss Bowl · All-time rivalry through 2025</div><h2>David leads 18–11.</h2><div class="preview-record"><div><div class="preview-bar-label"><span>CMSH 10</span><strong>REGULAR SEASON</strong><span>13 DAVID</span></div><div class="preview-bar" aria-label="CMSH 10, DAVID 13"><i style="width:43.47826086956522%"></i><b style="width:56.52173913043478%"></b></div></div><div><div class="preview-bar-label"><span>CMSH 1</span><strong>CONSOLATION</strong><span>2 DAVID</span></div><div class="preview-bar" aria-label="CMSH 1, DAVID 2"><i style="width:33.333333333333336%"></i><b style="width:66.66666666666667%"></b></div></div><div><div class="preview-bar-label"><span>CMSH 0</span><strong>CHAMPIONSHIP BRACKET</strong><span>3 DAVID</span></div><div class="preview-bar" aria-label="CMSH 0, DAVID 3"><i style="width:0%"></i><b style="width:100%"></b></div></div><div><div class="preview-bar-label"><span>CMSH 11</span><strong>ALL MEETINGS</strong><span>18 DAVID</span></div><div class="preview-bar" aria-label="CMSH 11, DAVID 18"><i style="width:37.93103448275862%"></i><b style="width:62.06896551724138%"></b></div></div></div><div class="preview-table-wrap"><table><thead><tr><th scope="col">ROUND</th><th scope="col">CMSH W</th><th scope="col">DAVID W</th></tr></thead><tbody><tr><td>Regular season</td><td>10</td><td>13</td></tr><tr><td>Consolation</td><td>1</td><td>2</td></tr><tr><td>Championship bracket</td><td>0</td><td>3</td></tr><tr><td>All meetings</td><td>11</td><td>18</td></tr></tbody></table></div><ul class="preview-storylines"><li>David's three semifinal margins: 9, 16.32 and 20.54 points.</li><li>No Moss Busch Bowl: these brothers have never met in the final.</li><li>David has converted one of his three semifinal wins into a championship.</li></ul><p class="preview-note">29 meetings are archived through 2025. Moss Bowl XXXI assumes one 2026 regular-season meeting; 2026 is not included in the historical totals.</p></article>
-<article class="preview-stage" data-delay="4000"><div class="preview-kicker">Semifinal 02 · Randy vs Matt</div><h2>One more playoff rivalry. One more unbeaten record.</h2><div class="preview-duel"><div class="preview-team"><small>RANDY</small><div class="preview-team-name">CHAMPIONSHIP BRACKET</div><div class="preview-score won">2</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>MATT</small><div class="preview-team-name">CHAMPIONSHIP BRACKET</div><div class="preview-score ">0</div></div></div><p>Their third championship-bracket meeting, and first since 2017. Randy has never lost to Matt with the title on the line.</p></article>
-<article class="preview-stage" data-delay="5000"><div class="preview-kicker">2015 semifinal</div><h2>Randy knocks out the top seed.</h2><div class="preview-duel"><div class="preview-team"><small>#5 SEED · RANDY</small><div class="preview-team-name">Heads of Tribes</div><div class="preview-score won">93.24</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>#1 SEED · MATT</small><div class="preview-team-name">I Drink Your Wilkshake</div><div class="preview-score ">79.18</div></div></div><p>Randy upset Matt by 14.06, before losing the Busch Bowl to Sh**e, 113.66–96.66. Matt finished fourth.</p></article>
-<article class="preview-stage" data-delay="5500"><div class="preview-kicker">2017 Busch Bowl</div><h2>Same result. Bigger stakes.</h2><div class="preview-duel"><div class="preview-team"><small>#1 SEED · RANDY</small><div class="preview-team-name">Dude, Where's My Carr</div><div class="preview-score won">123.92</div></div><span class="preview-vs">VS</span><div class="preview-team"><small>#3 SEED · MATT</small><div class="preview-team-name">FeBrees Brothers</div><div class="preview-score ">109.86</div></div></div><p>Randy won his first championship and denied Matt a third. The margin? <strong>Exactly 14.06 points.</strong> Identical to their 2015 semifinal.</p></article>
-<article class="preview-stage" data-delay="6000"><div class="preview-kicker">Randy vs Matt · Complete postseason history</div><h2>Matt finally got one back. In consolation.</h2><div class="preview-table-wrap"><table><thead><tr><th scope="col">YEAR</th><th scope="col">ROUND</th><th scope="col">RANDY</th><th scope="col">MATT</th><th scope="col">MARGIN</th></tr></thead><tbody><tr><td>2015</td><td>Semifinal</td><td><span class="preview-win">93.24</span></td><td>79.18</td><td>14.06</td></tr><tr><td>2017</td><td>Busch Bowl</td><td><span class="preview-win">123.92</span></td><td>109.86</td><td>14.06</td></tr><tr><td>2025</td><td>Consolation</td><td>78.58</td><td><span class="preview-win">92.98</span></td><td>14.40</td></tr><tr class="preview-current"><td>2026</td><td>Semifinal</td><td>TBD</td><td>TBD</td><td>—</td></tr></tbody></table></div><p>Matt won both 2025 meetings. But with a championship at stake, the record remains 2–0 in Randy's favor.</p></article>
-<article class="preview-stage" data-delay="6200"><div class="preview-kicker">Randy vs Matt · All-time rivalry through 2025</div><h2>Randy leads 10–8.</h2><div class="preview-record"><div><div class="preview-bar-label"><span>RANDY 8</span><strong>REGULAR SEASON</strong><span>7 MATT</span></div><div class="preview-bar" aria-label="RANDY 8, MATT 7"><i style="width:53.333333333333336%"></i><b style="width:46.666666666666664%"></b></div></div><div><div class="preview-bar-label"><span>RANDY 0</span><strong>CONSOLATION</strong><span>1 MATT</span></div><div class="preview-bar" aria-label="RANDY 0, MATT 1"><i style="width:0%"></i><b style="width:100%"></b></div></div><div><div class="preview-bar-label"><span>RANDY 2</span><strong>CHAMPIONSHIP BRACKET</strong><span>0 MATT</span></div><div class="preview-bar" aria-label="RANDY 2, MATT 0"><i style="width:100%"></i><b style="width:0%"></b></div></div><div><div class="preview-bar-label"><span>RANDY 10</span><strong>ALL MEETINGS</strong><span>8 MATT</span></div><div class="preview-bar" aria-label="RANDY 10, MATT 8"><i style="width:55.55555555555556%"></i><b style="width:44.44444444444444%"></b></div></div></div><div class="preview-table-wrap"><table><thead><tr><th scope="col">ROUND</th><th scope="col">RANDY W</th><th scope="col">MATT W</th></tr></thead><tbody><tr><td>Regular season</td><td>8</td><td>7</td></tr><tr><td>Consolation</td><td>0</td><td>1</td></tr><tr><td>Championship bracket</td><td>2</td><td>0</td></tr><tr><td>All meetings</td><td>10</td><td>8</td></tr></tbody></table></div><ul class="preview-storylines"><li>Matt leads cumulative scoring by 72.26 points despite trailing the series.</li><li>Randy swept Matt in 2015 and 2017.</li><li>Matt won both their 2025 meetings.</li></ul></article>
-<article class="preview-stage" data-delay="0"><div class="preview-kicker">2026 · The stakes</div><h1>Double revenge.<br>Or history repeats.</h1><div class="preview-table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">MOSS BOWL XXXI</th><th scope="col">RANDY VS MATT</th></tr></thead><tbody><tr><td>Playoff leader</td><td>David (3–0)</td><td>Randy (2–0)</td></tr><tr><td>Last title-bracket meeting</td><td>2025</td><td>2017</td></tr><tr><td>Seeking first playoff win</td><td>CMSH</td><td>Matt</td></tr></tbody></table></div><p><strong>CMSH and Matt are a combined 0–5 against their semifinal opponents in the championship bracket.</strong> This week, both get another shot.</p><p>Two winners will advance to the Busch Bowl.</p><p class="preview-note">Source: PEDRR ESPN archives, 2010–2025. Championship-bracket meetings exclude eliminated teams and consolation play. All-time rivalry records include consolation. The 2026 semifinal results are pending.</p></article></div></section>
+<section id="semifinals-preview-view" class="view" aria-label="Semi Finals Preview"><div class="preview-shell"><div class="preview-controls"><span id="preview-progress" role="status">PEDRR // SEMI FINALS</span><button id="preview-back" type="button">[ BACK ]</button><button id="preview-pause" type="button">[ PAUSE ]</button><button id="preview-next" type="button">[ NEXT ]</button><button id="preview-replay" type="button">[ REPLAY ]</button></div><article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">Matchup 1</div><h1>Moss Bowl XXXI</h1><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">David is 3–0 against CMSH in the playoffs. Doug has had sixteen years to workshop a response. His latest plan? Fight the same guy again.</span><span class="preview-typed">David is 3–0 against CMSH in the playoffs. Doug has had sixteen years to workshop a response. His latest plan? Fight the same guy again.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">CMSH</span><strong class="preview-score doug">0</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">DAVID</span><strong class="preview-score winner">3</strong></div></div></div></article>
+<article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">2010 · Moss Bowl III</div><h2>The original sin.</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">The #4 seed David upset #1 seed CMSH, 185–176, over two weeks. Then he won the inaugural Busch Bowl. And so began a very specific family grievance.</span><span class="preview-typed">The #4 seed David upset #1 seed CMSH, 185–176, over two weeks. Then he won the inaugural Busch Bowl. And so began a very specific family grievance.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">CMSH</span><strong class="preview-score doug">176</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">DAVID</span><strong class="preview-score winner">185</strong></div></div></div></article>
+<article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">2019 · Moss Bowl XX</div><h2>History rhymes.</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Doug had a bye. David had other plans: 118.98–102.66. Destiny had a sense of humor, though. David lost the final to Michele.</span><span class="preview-typed">Doug had a bye. David had other plans: 118.98–102.66. Destiny had a sense of humor, though. David lost the final to Michele.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">CMSH</span><strong class="preview-score doug">102.66</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">DAVID</span><strong class="preview-score winner">118.98</strong></div></div></div></article>
+<article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">2025 · Moss Bowl XXIX</div><h2>You again?</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Last year David won 124–103.46, his biggest playoff win over Doug. Then Geoff beat him in the final. A family tradition, followed by a league tradition.</span><span class="preview-typed">Last year David won 124–103.46, his biggest playoff win over Doug. Then Geoff beat him in the final. A family tradition, followed by a league tradition.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">CMSH</span><strong class="preview-score doug">103.46</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">DAVID</span><strong class="preview-score winner">124.00</strong></div></div></div></article>
+<article class="preview-stage" data-hold="14500" hidden><div class="preview-kicker">Moss Bowl XXXI · The numbers</div><h2>Exhibit A.</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Three semifinal defeats. Three widening margins. The league is now accepting offers on an emotional support wide receiver.</span><span class="preview-typed">Three semifinal defeats. Three widening margins. The league is now accepting offers on an emotional support wide receiver.</span></p><div class="preview-reveal"><div class="preview-table-wrap"><table><thead><tr><th scope="col">BOWL</th><th scope="col">YEAR</th><th scope="col">CMSH</th><th scope="col">DAVID</th><th scope="col">MARGIN</th></tr></thead><tbody><tr><td>III</td><td>2010</td><td>176.00</td><td><span class="preview-win">185.00</span></td><td>9.00</td></tr><tr><td>XX</td><td>2019</td><td>102.66</td><td><span class="preview-win">118.98</span></td><td>16.32</td></tr><tr><td>XXIX</td><td>2025</td><td>103.46</td><td><span class="preview-win">124.00</span></td><td>20.54</td></tr><tr><td>XXXI</td><td>2026</td><td>TBD</td><td>TBD</td><td>—</td></tr></tbody></table></div><div class="preview-records"><div><span>REGULAR SEASON</span><strong>10–13</strong></div><div><span>PLAYOFFS</span><strong>0–3</strong></div><div><span>ALL MEETINGS</span><strong>11–18</strong></div></div><p class="preview-note">CMSH vs David · Through 2025. All meetings count every recorded game; playoffs count only games with a Busch Bowl berth or title still at stake. The 2010 scores are two-week totals.</p></div></article>
+<article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">Matchup 2</div><h1>The Battle of the Bulge</h1><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Randy is 2–0 against Matt in the playoffs. The Bulge is fortified. Matt is bringing a shovel.</span><span class="preview-typed">Randy is 2–0 against Matt in the playoffs. The Bulge is fortified. Matt is bringing a shovel.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">RANDY</span><strong class="preview-score winner">2</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">MATT</span><strong class="preview-score ">0</strong></div></div></div></article>
+<article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">2015 · Semifinal</div><h2>The top seed falls.</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Matt was the #1 seed. Randy was #5. Naturally, Randy won 93.24–79.18. The Bulge does not respect your seed.</span><span class="preview-typed">Matt was the #1 seed. Randy was #5. Naturally, Randy won 93.24–79.18. The Bulge does not respect your seed.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">RANDY</span><strong class="preview-score winner">93.24</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">MATT</span><strong class="preview-score ">79.18</strong></div></div></div></article>
+<article class="preview-stage" data-hold="7000" hidden><div class="preview-kicker">2017 · Busch Bowl</div><h2>The Bulge expands.</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Randy beat Matt 123.92–109.86 for his first title and denied Matt his third. The margin was 14.06. Exactly the same as 2015. This league is a simulation.</span><span class="preview-typed">Randy beat Matt 123.92–109.86 for his first title and denied Matt his third. The margin was 14.06. Exactly the same as 2015. This league is a simulation.</span></p><div class="preview-reveal"><div class="preview-scores"><div><span class="preview-score-label">RANDY</span><strong class="preview-score winner">123.92</strong></div><span class="preview-score-vs">–</span><div><span class="preview-score-label">MATT</span><strong class="preview-score ">109.86</strong></div></div></div></article>
+<article class="preview-stage" data-hold="14500" hidden><div class="preview-kicker">The Battle of the Bulge · The numbers</div><h2>Exhibit B.</h2><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Matt has outscored Randy by 72.26 points all-time. Randy leads 10–8. In other words, Matt is getting the yards, but Randy keeps finding the end zone.</span><span class="preview-typed">Matt has outscored Randy by 72.26 points all-time. Randy leads 10–8. In other words, Matt is getting the yards, but Randy keeps finding the end zone.</span></p><div class="preview-reveal"><div class="preview-table-wrap"><table><thead><tr><th scope="col">YEAR</th><th scope="col">ROUND</th><th scope="col">RANDY</th><th scope="col">MATT</th><th scope="col">MARGIN</th></tr></thead><tbody><tr><td>2015</td><td>Semifinal</td><td><span class="preview-win">93.24</span></td><td>79.18</td><td>14.06</td></tr><tr><td>2017</td><td>Busch Bowl</td><td><span class="preview-win">123.92</span></td><td>109.86</td><td>14.06</td></tr><tr><td>2026</td><td>Semifinal</td><td>TBD</td><td>TBD</td><td>—</td></tr></tbody></table></div><div class="preview-records"><div><span>REGULAR SEASON</span><strong>8–7</strong></div><div><span>PLAYOFFS</span><strong>2–0</strong></div><div><span>ALL MEETINGS</span><strong>10–8</strong></div></div><p class="preview-note">Randy vs Matt · Through 2025. All meetings count every recorded game; playoffs count only games with a Busch Bowl berth or title still at stake.</p></div></article>
+<article class="preview-stage" data-hold="0" hidden><div class="preview-kicker">2026 · Semi finals</div><h1>Double revenge?</h1><div class="preview-narrator">PEDRR &gt;</div><p class="preview-copy"><span class="preview-ghost" aria-hidden="true">CMSH and Matt are a combined 0–5 against their playoff opponents. This weekend, two curses can finally be broken. Or Pedrr gets to recycle this preview next year.</span><span class="preview-typed">CMSH and Matt are a combined 0–5 against their playoff opponents. This weekend, two curses can finally be broken. Or Pedrr gets to recycle this preview next year.</span></p><div class="preview-reveal"><button type="button" class="preview-end-replay" id="preview-end-replay">[ REPLAY PREVIEW ]</button><p class="preview-note">Source: PEDRR's 2010–2025 ESPN archives. Moss Bowl XXXI assumes one 2026 regular-season meeting.</p></div></article></div></section>
   </main>
 </div>
 
@@ -2354,83 +2347,108 @@ async function buildSite() {
 }
 
 
+
 (function initSemifinalPreview() {
   const preview = document.getElementById("semifinals-preview-view");
   const stages = Array.from(preview.querySelectorAll(".preview-stage"));
   const progress = document.getElementById("preview-progress");
-  const pauseButton = document.getElementById("preview-pause");
-  const allButton = document.getElementById("preview-show-all");
-  const replayButton = document.getElementById("preview-replay");
+  const pause = document.getElementById("preview-pause");
+  const back = document.getElementById("preview-back");
+  const next = document.getElementById("preview-next");
+  const replay = document.getElementById("preview-replay");
+  const endReplay = document.getElementById("preview-end-replay");
   const tab = document.querySelector('[data-view="semifinals-preview-view"]');
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let next = 0, timer = null, playing = false, deadline = 0, remaining = 0;
-  function cancelTimer() {
-    if (timer !== null) clearTimeout(timer);
-    timer = null;
+  let index = 0, chars = [], pos = 0, timer = null, running = false;
+  let phase = "idle", pending = null, deadline = 0, remaining = 0;
+  function clear() { if (timer !== null) clearTimeout(timer); timer = null; }
+  function schedule(fn, ms) {
+    clear(); pending = fn; remaining = ms; deadline = Date.now() + ms;
+    if (running) timer = setTimeout(fn, ms);
   }
   function update() {
-    progress.textContent = next === stages.length ? "PREVIEW COMPLETE" : "PREVIEW " + next + " / " + stages.length;
-    pauseButton.textContent = playing ? "[ PAUSE ]" : "[ RESUME ]";
-    pauseButton.disabled = next === stages.length;
-    allButton.disabled = next === stages.length;
+    progress.textContent = "PEDRR // " + (index+1) + " / " + stages.length + (phase === "complete" ? " // END" : "");
+    pause.textContent = running ? "[ PAUSE ]" : "[ RESUME ]";
+    pause.disabled = phase === "complete";
+    back.disabled = index === 0;
+    next.disabled = index === stages.length - 1;
   }
-  function schedule(ms) {
-    cancelTimer();
-    remaining = ms;
-    deadline = Date.now() + ms;
-    timer = setTimeout(revealNext, ms);
+  function completeText() {
+    const stage = stages[index];
+    const typed = stage.querySelector(".preview-typed");
+    typed.textContent = chars.join("");
+    typed.classList.remove("typing");
+    const reveal = stage.querySelector(".preview-reveal");
+    if (reveal) reveal.classList.add("revealed");
+    if (index === stages.length - 1) {
+      running = false; phase = "complete"; clear(); pending = null; update(); return;
+    }
+    phase = "holding";
+    schedule(advance, Number(stage.dataset.hold) || 7000);
+    update();
   }
-  function revealNext() {
-    cancelTimer();
-    if (!playing || !preview.classList.contains("active")) return;
-    if (next >= stages.length) { playing = false; update(); return; }
-    const stage = stages[next++];
-    stage.hidden = false;
+  function type() {
+    if (!running || !preview.classList.contains("active")) return;
+    const typed = stages[index].querySelector(".preview-typed");
+    if (pos >= chars.length) { completeText(); return; }
+    typed.textContent += chars[pos++];
+    const char = chars[pos-1];
+    let delay = 55 + (pos % 5) * 3;
+    if (/[.!?]/.test(char) && (pos===chars.length || chars[pos]===" ")) delay += 240;
+    else if (/[,;:]/.test(char)) delay += 100;
+    schedule(type, delay);
+  }
+  function show(i) {
+    clear();
+    index = Math.max(0, Math.min(stages.length-1, i));
+    stages.forEach(function(stage, n) {
+      stage.hidden = n !== index;
+      stage.classList.remove("is-revealing", "is-leaving");
+      const typed = stage.querySelector(".preview-typed");
+      typed.classList.remove("typing");
+      const reveal = stage.querySelector(".preview-reveal");
+      if (reveal) reveal.classList.remove("revealed");
+    });
+    const stage = stages[index];
+    const typed = stage.querySelector(".preview-typed");
+    chars = Array.from(stage.querySelector(".preview-ghost").textContent);
+    pos = 0;
+    typed.textContent = "";
+    typed.classList.add("typing");
     stage.classList.add("is-revealing");
-    if (next > 1) {
-      stage.scrollIntoView({behavior: "smooth", block: "start"});
-    }
-    if (next === stages.length) {
-      playing = false;
-    } else {
-      schedule(Number(stage.dataset.delay) || 5000);
-    }
+    preview.scrollTop = 0;
+    phase = "typing"; running = true;
     update();
+    if (reduced.matches) completeText();
+    else schedule(type, 500);
   }
-  function showAll() {
-    cancelTimer();
-    playing = false;
-    stages.forEach(function(stage) { stage.hidden = false; stage.classList.remove("is-revealing"); });
-    next = stages.length;
-    update();
+  function advance() {
+    if (!running || index >= stages.length-1) return;
+    phase = "transition";
+    const stage = stages[index];
+    stage.classList.add("is-leaving");
+    schedule(function() { show(index+1); }, reduced.matches ? 0 : 460);
+  }
+  function stop() {
+    if (running) remaining = Math.max(0, deadline - Date.now());
+    clear(); running = false; update();
   }
   function start() {
-    cancelTimer();
-    stages.forEach(function(stage) { stage.hidden = true; stage.classList.remove("is-revealing"); });
-    next = 0;
-    preview.scrollTop = 0;
+    show(0);
     if (window.matchMedia("(max-width: 850px)").matches) {
       preview.scrollIntoView({behavior: reduced.matches ? "instant" : "smooth", block: "start"});
     }
-    if (reduced.matches) { showAll(); return; }
-    playing = true;
-    revealNext();
   }
-  function stop() {
-    if (playing) remaining = Math.max(0, deadline - Date.now());
-    cancelTimer();
-    playing = false;
-    update();
-  }
-  pauseButton.addEventListener("click", function() {
-    if (next >= stages.length) return;
-    if (playing) { stop(); return; }
-    playing = true;
-    schedule(remaining || 1000);
-    update();
+  pause.addEventListener("click", function() {
+    if (phase === "complete") return;
+    if (running) { stop(); return; }
+    running = true; update();
+    if (pending) schedule(pending, remaining);
   });
-  allButton.addEventListener("click", showAll);
-  replayButton.addEventListener("click", start);
+  back.addEventListener("click", function() { show(index-1); });
+  next.addEventListener("click", function() { show(index+1); });
+  replay.addEventListener("click", start);
+  endReplay.addEventListener("click", start);
   tab.addEventListener("click", function() {
     if (location.hash !== "#semi-finals-preview") history.replaceState(null, "", "#semi-finals-preview");
     start();
