@@ -700,6 +700,35 @@
   @media (prefers-reduced-motion: reduce) {
     .preview-stage.is-revealing, .preview-stage.is-leaving, .preview-stage * { animation: none !important; }
   }
+.preview-copy { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.65; }
+  .preview-stage table { font-size: 16px; }
+  .preview-stage th, .preview-stage td { line-height: 1.35; padding: 10px 8px; }
+  .preview-stage th:first-child, .preview-stage td:first-child { text-align: left; }
+  .preview-stage th:not(:first-child), .preview-stage td:not(:first-child) { text-align: right; }
+  .preview-stage tbody th { color: var(--secondary); font-weight: 400; border-bottom: 1px solid var(--row-line); }
+  .preview-action { appearance: none; font: inherit; font-size: 14px; padding: 10px 12px; background: transparent; color: var(--accent); border: 1px solid var(--line); cursor: pointer; }
+  .preview-action:disabled { opacity: .4; cursor: default; }
+  .preview-action:hover:enabled, .preview-action:focus-visible, .preview-end-replay:focus-visible { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 3px; }
+  .poll-status { font-size: 14px; line-height: 1.5; color: var(--secondary); margin: 0 0 18px; }
+  .poll-matchups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 18px; }
+  .poll-matchups fieldset { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); }
+  .poll-matchups legend { color: var(--green); font-size: 15px; padding: 0 5px; }
+  .poll-choice { display: block; font-size: 16px; padding: 9px 0; cursor: pointer; color: var(--strong); }
+  .poll-choice input { accent-color: var(--accent); margin-right: 7px; }
+  .poll-result-group { margin: 0 0 22px; }
+  .poll-matchup { color: var(--green); font-size: 16px; margin: 0 0 12px; }
+  .poll-result-row { margin: 0 0 12px; font-size: 14px; }
+  .poll-result-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .poll-track { height: 5px; background: var(--row-line); }
+  .poll-bar { height: 100%; background: var(--accent); }
+  .poll-total { color: var(--secondary); font-size: 14px; }
+  #preview-poll [hidden], .preview-stage button[hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    .poll-matchups { grid-template-columns: 1fr; gap: 12px; }
+    .preview-stage table { font-size: 15px; }
+    .preview-stage th, .preview-stage td { padding: 9px 5px; }
+    .preview-shell { min-height: 620px; }
+  }
 </style>
 </head>
 <body>
@@ -873,54 +902,137 @@
 <section id="semifinals-preview-view" class="view" aria-label="Semi Finals Preview">
   <div class="preview-shell">
     <div class="preview-controls"><span id="preview-progress" role="status">PEDRR // SEMI FINALS</span><button id="preview-back" type="button">[ BACK ]</button><button id="preview-pause" type="button">[ PAUSE ]</button><button id="preview-next" type="button">[ NEXT ]</button><button id="preview-replay" type="button">[ REPLAY ]</button></div>
-<article class="preview-stage" data-hold="4000" hidden>
-  <div class="preview-kicker">2026 · The playoffs</div>
-  <h1>Semi Finals Preview</h1>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">I’m Pedrr. Four teams left. Two tickets to the final. Somehow I’m the one who has to explain this shit.</span><span class="preview-typed">I’m Pedrr. Four teams left. Two tickets to the final. Somehow I’m the one who has to explain this shit.</span></p>
+<article class="preview-stage" aria-label="Pedrr introduction" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Hello. I am Pedrr. Thank you for your compliance.
+
+Let us now look at this week’s matchups.
+
+Two tickets to Busch Bowl XVII are available. Naughtyboyzzz. Please remain moderately calm.</span><span class="preview-typed">Hello. I am Pedrr. Thank you for your compliance.
+
+Let us now look at this week’s matchups.
+
+Two tickets to Busch Bowl XVII are available. Naughtyboyzzz. Please remain moderately calm.</span></p>
 
 </article>
-<article class="preview-stage" data-hold="4500" hidden>
-  <div class="preview-kicker">Matchup 1 · Doug vs David</div>
-  <h1>Moss Bowl XXXI</h1>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">The first playoff Moss Bowl was in 2010. Doug was the #1 seed. David was #4. Surely the sensible favorite would win.</span><span class="preview-typed">The first playoff Moss Bowl was in 2010. Doug was the #1 seed. David was #4. Surely the sensible favorite would win.</span></p>
+<article class="preview-stage" aria-label="CMSH versus David · 2026 numbers" data-season="moss" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">First. Moss Bowl XXXI.
+
+Reading the 2026 regular season…</span><span class="preview-typed">First. Moss Bowl XXXI.
+
+Reading the 2026 regular season…</span></p>
+  <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
+</article>
+<article class="preview-stage" aria-label="Randy versus Matt · 2026 numbers" data-season="bulge" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Next. The Battle of the Bulge.
+
+Reading the 2026 regular season…</span><span class="preview-typed">Next. The Battle of the Bulge.
+
+Reading the 2026 regular season…</span></p>
+  <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
+</article>
+<article class="preview-stage" aria-label="The first playoff Moss Bowl" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Now. Accessing the historical record.
+
+The first playoff Moss Bowl was in 2010. CMSH was the number one seed. David was number four.
+
+The seedings suggested one outcome. The universe selected another.</span><span class="preview-typed">Now. Accessing the historical record.
+
+The first playoff Moss Bowl was in 2010. CMSH was the number one seed. David was number four.
+
+The seedings suggested one outcome. The universe selected another.</span></p>
 
 </article>
-<article class="preview-stage" data-hold="4500" hidden>
-  <div class="preview-kicker">Moss Bowl XXXI · A pattern emerges</div>
-  <h2>David won.</h2>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Then he knocked Doug out again in 2019. Fine. Flukes happen. But last year these teams met in the semis…</span><span class="preview-typed">Then he knocked Doug out again in 2019. Fine. Flukes happen. But last year these teams met in the semis…</span></p>
+<article class="preview-stage" aria-label="The Moss Bowl pattern" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">David won.
+
+Nine years later, they met again in the semis. CMSH had a bye. David had 118.98 points.
+
+CMSH had 102.66. The bye did not help.
+
+Family harmony remained theoretical.</span><span class="preview-typed">David won.
+
+Nine years later, they met again in the semis. CMSH had a bye. David had 118.98 points.
+
+CMSH had 102.66. The bye did not help.
+
+Family harmony remained theoretical.</span></p>
 
 </article>
-<article class="preview-stage" data-hold="8500" hidden>
-  <div class="preview-kicker">Moss Bowl XXXI · Here we go again</div>
-  <h2>David. Fucking. Again.</h2>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Three playoff meetings. Three wins for David. Now comes Moss Bowl XXXI. Doug would like Christmas to be about literally anything else.</span><span class="preview-typed">Three playoff meetings. Three wins for David. Now comes Moss Bowl XXXI. Doug would like Christmas to be about literally anything else.</span></p>
-  <div class="preview-reveal"><div class="preview-table-wrap"><table aria-label="Doug vs David · Coming into the 2026 semifinal"><thead><tr><th scope="col">THE SETUP</th><th scope="col">DOUG</th><th scope="col">DAVID</th></tr></thead><tbody><tr><th scope="row">PLAYOFF WINS</th><td>0</td><td>3</td></tr><tr><th scope="row">LAST YEAR’S SEMI</th><td>103.46</td><td>124.00</td></tr></tbody></table></div></div>
-</article>
-<article class="preview-stage" data-hold="5000" hidden>
-  <div class="preview-kicker">Matchup 2 · Randy vs Matt</div>
-  <h1>The Battle of the Bulge</h1>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Randy is the Tuggernaut: a Kansas dandy fueled by Uncrustables. Matt is Mung. He’s logged out of World of Warcraft to fight a grown man with a lunchbox.</span><span class="preview-typed">Randy is the Tuggernaut: a Kansas dandy fueled by Uncrustables. Matt is Mung. He’s logged out of World of Warcraft to fight a grown man with a lunchbox.</span></p>
+<article class="preview-stage" aria-label="Last year’s semifinal" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Last year, these teams met in the semis…
 
+David won. Again.
+
+Three playoff Moss Bowls. Three wins for David. Now comes XXXI.
+
+CMSH has requested a new ending. Request pending.</span><span class="preview-typed">Last year, these teams met in the semis…
+
+David won. Again.
+
+Three playoff Moss Bowls. Three wins for David. Now comes XXXI.
+
+CMSH has requested a new ending. Request pending.</span></p>
+  <div class="preview-reveal"><div class="preview-table-wrap"><table aria-label="Moss Bowl playoff history"><thead><tr><th scope="col">THE RECORD</th><th scope="col">CMSH</th><th scope="col">DAVID</th></tr></thead><tbody><tr><th scope="row">PLAYOFF WINS</th><td>0</td><td>3</td></tr><tr><th scope="row">LAST YEAR’S SEMI</th><td>103.46</td><td>124.00</td></tr></tbody></table></div></div>
 </article>
-<article class="preview-stage" data-hold="8500" hidden>
-  <div class="preview-kicker">The Battle of the Bulge · Same boss, same bug</div>
-  <h2>Mung’s final boss.</h2>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Randy knocked Matt out in the 2015 semis. Then beat him for the title in 2017. Both times by exactly 14.06 points. Mung, buddy. Patch the fucking bug.</span><span class="preview-typed">Randy knocked Matt out in the 2015 semis. Then beat him for the title in 2017. Both times by exactly 14.06 points. Mung, buddy. Patch the fucking bug.</span></p>
-  <div class="preview-reveal"><div class="preview-table-wrap"><table aria-label="Randy vs Matt · Coming into the 2026 semifinal"><thead><tr><th scope="col">THE SETUP</th><th scope="col">RANDY</th><th scope="col">MATT</th></tr></thead><tbody><tr><th scope="row">PLAYOFF WINS</th><td>2</td><td>0</td></tr><tr><th scope="row">ALL GAMES TO 2025</th><td>10</td><td>8</td></tr></tbody></table></div></div>
+<article class="preview-stage" aria-label="Mung’s final boss" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">And now. Mung’s final boss.
+
+Randy knocked Matt out in the 2015 semis. Then beat him for the title in 2017.
+
+Both times by exactly 14.06 points.
+
+Mung has encountered the same final boss twice. The boss has not needed a software update.
+
+Will Mung finally clear the raid?</span><span class="preview-typed">And now. Mung’s final boss.
+
+Randy knocked Matt out in the 2015 semis. Then beat him for the title in 2017.
+
+Both times by exactly 14.06 points.
+
+Mung has encountered the same final boss twice. The boss has not needed a software update.
+
+Will Mung finally clear the raid?</span></p>
+  <div class="preview-reveal"><div class="preview-table-wrap"><table aria-label="Randy versus Matt playoff history"><thead><tr><th scope="col">THE RECORD</th><th scope="col">RANDY</th><th scope="col">MATT</th></tr></thead><tbody><tr><th scope="row">PLAYOFF WINS</th><td>2</td><td>0</td></tr></tbody></table></div></div>
 </article>
-<article class="preview-stage" data-hold="0" hidden>
-  <div class="preview-kicker">2026 · Semi finals</div>
-  <h1>Set your lineups.</h1>
-  <div class="preview-narrator">PEDRR &gt;</div>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Two winners advance. Two losers explain why their bench points should count.</span><span class="preview-typed">Two winners advance. Two losers explain why their bench points should count.</span></p>
-  <div class="preview-reveal"><button type="button" class="preview-end-replay" id="preview-end-replay">[ REPLAY PREVIEW ]</button></div>
+<article class="preview-stage" aria-label="Parting shots · Timmy" data-season="timmy" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Parting shots. Timmy.
+
+Reviewing the season and the historical record…</span><span class="preview-typed">Parting shots. Timmy.
+
+Reviewing the season and the historical record…</span></p>
+  <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
+</article>
+<article class="preview-stage" aria-label="Parting shots · Vos" data-season="vos" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Parting shots. Vos.
+
+Reviewing the season and the historical record…</span><span class="preview-typed">Parting shots. Vos.
+
+Reviewing the season and the historical record…</span></p>
+  <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
+</article>
+<article class="preview-stage" aria-label="Who will win?" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Who will win?
+
+Select a winner in each matchup. Submit your predictions to see how the naughtyboyz voted.
+
+Your compliance has been appreciated.</span><span class="preview-typed">Who will win?
+
+Select a winner in each matchup. Submit your predictions to see how the naughtyboyz voted.
+
+Your compliance has been appreciated.</span></p>
+  <div class="preview-reveal"><div id="preview-poll">
+  <p id="preview-poll-status" class="poll-status" role="status">The ballot box opens after Pedrr finishes.</p>
+  <form id="preview-poll-form">
+    <div class="poll-matchups">
+      <fieldset><legend>Moss Bowl XXXI</legend><label class="poll-choice"><input type="radio" name="moss" value="doug" required disabled> CMSH</label><label class="poll-choice"><input type="radio" name="moss" value="david" required disabled> David</label></fieldset>
+      <fieldset><legend>The Battle of the Bulge</legend><label class="poll-choice"><input type="radio" name="bulge" value="randy" required disabled> Randy</label><label class="poll-choice"><input type="radio" name="bulge" value="matt" required disabled> Matt</label></fieldset>
+    </div>
+    <button class="preview-action" id="preview-poll-submit" type="submit" disabled>[ CAST BOTH VOTES ]</button>
+  </form>
+  <div id="preview-poll-results" aria-live="polite" hidden></div>
+  <button class="preview-action" id="preview-poll-retry" type="button" hidden>[ RETRY BALLOT BOX ]</button>
+</div>
+<button type="button" class="preview-end-replay" id="preview-end-replay">[ REPLAY PREVIEW ]</button></div>
 </article>
   </div>
 </section>
@@ -2392,123 +2504,9 @@ async function buildSite() {
 
 
 
-(function initSemifinalPreview() {
-  const preview = document.getElementById("semifinals-preview-view");
-  const stages = Array.from(preview.querySelectorAll(".preview-stage"));
-  const progress = document.getElementById("preview-progress");
-  const pause = document.getElementById("preview-pause");
-  const back = document.getElementById("preview-back");
-  const next = document.getElementById("preview-next");
-  const replay = document.getElementById("preview-replay");
-  const endReplay = document.getElementById("preview-end-replay");
-  const tab = document.querySelector('[data-view="semifinals-preview-view"]');
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0, chars = [], pos = 0, timer = null, running = false;
-  let phase = "idle", pending = null, deadline = 0, remaining = 0;
-  function clear() { if (timer !== null) clearTimeout(timer); timer = null; }
-  function schedule(fn, ms) {
-    clear(); pending = fn; remaining = ms; deadline = Date.now() + ms;
-    if (running) timer = setTimeout(fn, ms);
-  }
-  function update() {
-    progress.textContent = "PEDRR // " + (index+1) + " / " + stages.length + (phase === "complete" ? " // END" : "");
-    pause.textContent = running ? "[ PAUSE ]" : "[ RESUME ]";
-    pause.disabled = phase === "complete";
-    back.disabled = index === 0;
-    next.disabled = index === stages.length - 1;
-  }
-  function completeText() {
-    const stage = stages[index];
-    const typed = stage.querySelector(".preview-typed");
-    typed.textContent = chars.join("");
-    typed.classList.remove("typing");
-    const reveal = stage.querySelector(".preview-reveal");
-    if (reveal) reveal.classList.add("revealed");
-    if (index === stages.length - 1) {
-      running = false; phase = "complete"; clear(); pending = null; update(); return;
-    }
-    phase = "holding";
-    schedule(advance, Number(stage.dataset.hold) || 7000);
-    update();
-  }
-  function type() {
-    if (!running || !preview.classList.contains("active")) return;
-    const typed = stages[index].querySelector(".preview-typed");
-    if (pos >= chars.length) { completeText(); return; }
-    typed.textContent += chars[pos++];
-    const char = chars[pos-1];
-    let delay = 22 + (pos % 4) * 2;
-    if (char === "…") delay += 900;
-    else if (/[.!?]/.test(char) && (pos===chars.length || chars[pos]===" ")) delay += 180;
-    else if (/[,;:]/.test(char)) delay += 70;
-    schedule(type, delay);
-  }
-  function show(i) {
-    clear();
-    index = Math.max(0, Math.min(stages.length-1, i));
-    stages.forEach(function(stage, n) {
-      stage.hidden = n !== index;
-      stage.classList.remove("is-revealing", "is-leaving");
-      const typed = stage.querySelector(".preview-typed");
-      typed.classList.remove("typing");
-      const reveal = stage.querySelector(".preview-reveal");
-      if (reveal) reveal.classList.remove("revealed");
-    });
-    const stage = stages[index];
-    const typed = stage.querySelector(".preview-typed");
-    chars = Array.from(stage.querySelector(".preview-ghost").textContent);
-    pos = 0;
-    typed.textContent = "";
-    typed.classList.add("typing");
-    stage.classList.add("is-revealing");
-    preview.scrollTop = 0;
-    phase = "typing"; running = true;
-    update();
-    if (reduced.matches) completeText();
-    else schedule(type, 350);
-  }
-  function advance() {
-    if (!running || index >= stages.length-1) return;
-    phase = "transition";
-    const stage = stages[index];
-    stage.classList.add("is-leaving");
-    schedule(function() { show(index+1); }, reduced.matches ? 0 : 460);
-  }
-  function stop() {
-    if (running) remaining = Math.max(0, deadline - Date.now());
-    clear(); running = false; update();
-  }
-  function start() {
-    show(0);
-    if (window.matchMedia("(max-width: 850px)").matches) {
-      preview.scrollIntoView({behavior: reduced.matches ? "instant" : "smooth", block: "start"});
-    }
-  }
-  pause.addEventListener("click", function() {
-    if (phase === "complete") return;
-    if (running) { stop(); return; }
-    running = true; update();
-    if (pending) schedule(pending, remaining);
-  });
-  back.addEventListener("click", function() { show(index-1); });
-  next.addEventListener("click", function() { show(index+1); });
-  replay.addEventListener("click", start);
-  endReplay.addEventListener("click", start);
-  tab.addEventListener("click", function() {
-    if (location.hash !== "#semi-finals-preview") history.replaceState(null, "", "#semi-finals-preview");
-    start();
-  });
-  document.querySelectorAll(".nav-btn").forEach(function(button) {
-    if (button === tab) return;
-    button.addEventListener("click", function() {
-      stop();
-      if (location.hash === "#semi-finals-preview") history.replaceState(null, "", location.pathname + location.search);
-    });
-  });
-  if (location.hash === "#semi-finals-preview") tab.click();
-})();
-
 buildSite();
 </script>
+<script src="/season-preview.js"></script>
+<script src="/preview.js"></script>
 </body>
 </html>
