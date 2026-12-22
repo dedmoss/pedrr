@@ -42,8 +42,8 @@ function sameOrigin(req) {
   }
 }
 
-// The store is private. SDK authentication uses the project's connected Blob
-// store and its rotating Vercel OIDC token; no credentials reach the browser.
+// The store is private. The SDK uses the connected project's server-only Blob
+// credentials; no storage credentials reach the browser.
 export function createPollHandler({ storage, randomUUID = makeUUID,
   environment = globalThis.process?.env?.VERCEL_ENV } = {}) {
   const prefix = "polls/semifinals-2026/" +

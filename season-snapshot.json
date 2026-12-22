@@ -1,0 +1,163 @@
+{
+  "year": 2026,
+  "bowl": "Busch Bowl XVII",
+  "moss": {
+    "names": [
+      "CMSH",
+      "David"
+    ],
+    "copy": "Moss Bowl XXXI. CMSH drafted Christian McCaffrey fifth. David drafted James Cook eighth.\n\nBoth finished 9–5.\n\nDavid averaged 17.75 more points per game. Same record. Different operating systems.",
+    "rows": [
+      [
+        "RECORD",
+        "9–5",
+        "9–5"
+      ],
+      [
+        "PLAYOFF SEED",
+        "#4",
+        "#1"
+      ],
+      [
+        "POINTS FOR",
+        "1291.44",
+        "1539.98"
+      ],
+      [
+        "POINTS PER GAME",
+        "92.25",
+        "110.00"
+      ],
+      [
+        "2026 H2H WINS",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "bulge": {
+    "names": [
+      "Randy",
+      "Matt"
+    ],
+    "copy": "The Battle of the Bulge. Randy drafted Ja’Marr Chase third. Matt took Jahmyr Gibbs first.\n\nRandy finished 8–6. Matt finished 9–5.\n\nAcross 14 weeks, Matt outscored Randy by 3.54 points. A statistical landslide, if you are an ant.",
+    "rows": [
+      [
+        "RECORD",
+        "8–6",
+        "9–5"
+      ],
+      [
+        "PLAYOFF SEED",
+        "#6",
+        "#2"
+      ],
+      [
+        "POINTS FOR",
+        "1384.28",
+        "1387.82"
+      ],
+      [
+        "POINTS PER GAME",
+        "98.88",
+        "99.13"
+      ],
+      [
+        "2026 H2H WINS",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "parting": {
+    "timmy": {
+      "names": [
+        "Timmy",
+        "CMSH"
+      ],
+      "copy": "Parting shots. Timmy.\n\nHe finished 8–6 with the number 2 scoring team.\n\nIn the quarterfinal, he scored 123.30. CMSH scored 126.50. That ranks number 2 among single-week playoff losing scores since 2012.\n\nHis career regular-season record is now 41–29. He reached the 2024 Busch Bowl. The résumé is growing. So is the grievance folder.",
+      "rows": [
+        [
+          "QUARTERFINAL",
+          "123.30",
+          "126.50"
+        ],
+        [
+          "2026 RECORD",
+          "8–6",
+          "9–5"
+        ],
+        [
+          "PLAYOFF LOSS SCORE RANK",
+          "#2",
+          "—"
+        ]
+      ],
+      "source": {
+        "provider": "ESPN",
+        "season": 2026,
+        "scope": "Verified title-path quarterfinal elimination",
+        "period": 15,
+        "archiveThrough": 2025,
+        "archiveSingleWeekLosses": 70,
+        "liveResultAvailable": true
+      },
+      "record": {
+        "regularSeasonCareer": "41–29",
+        "singleWeekPlayoffLossRank": 2,
+        "previousHighLosingScore": 128.6,
+        "scoringRank": 2
+      }
+    },
+    "vos": {
+      "names": [
+        "Vos",
+        "Randy"
+      ],
+      "copy": "And Vos.\n\nHe was the number 3 seed at 9–5, with the number 5 scoring team.\n\nThen Randy won their quarterfinal, 106.80 to 88.00. A whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHe already has a Busch Bowl title. That does not make this exit feel any less rude.",
+      "rows": [
+        [
+          "QUARTERFINAL",
+          "88.00",
+          "106.80"
+        ],
+        [
+          "2026 RECORD",
+          "9–5",
+          "8–6"
+        ],
+        [
+          "2026 SCORING RANK",
+          "#5",
+          "#4"
+        ]
+      ],
+      "source": {
+        "provider": "ESPN",
+        "season": 2026,
+        "scope": "Verified title-path quarterfinal elimination",
+        "period": 15,
+        "archiveThrough": 2025,
+        "archiveSingleWeekLosses": 70,
+        "liveResultAvailable": true
+      },
+      "record": {
+        "regularSeasonCareer": "117–107–2",
+        "singleWeekPlayoffLossRank": 39,
+        "previousHighLosingScore": 128.6,
+        "scoringRank": 5
+      }
+    }
+  },
+  "status": {
+    "completedRegularSeason": true
+  },
+  "fetchedAt": "2026-12-22T10:46:22.142Z",
+  "source": {
+    "provider": "ESPN",
+    "url": "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/530294?view=mTeam&view=mStandings&view=mSettings&view=mMatchup&view=mMatchupScore",
+    "season": 2026,
+    "scope": "Completed regular-season games",
+    "regularSeasonPeriods": 14
+  }
+}

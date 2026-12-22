@@ -186,14 +186,25 @@
         rows.push(["2026 H2H WINS", String(wins[0]), String(wins[1])]);
       }
       const finished = left.games === periods && right.games === periods;
-      let copy = DRAFTS[key].intro + "\n\n" + leftName + (finished ? " finished " : " is ") + recordText(left.record) + ". " + rightName + (finished ? " finished " : " is ") + recordText(right.record) + ".\n\n";
+      const sameRecord = recordText(left.record) === recordText(right.record);
+      const records = sameRecord
+        ? "Both " + (finished ? "finished " : "are ") + recordText(left.record) + "."
+        : leftName + (finished ? " finished " : " is ") + recordText(left.record) + ". " + rightName + (finished ? " finished " : " is ") + recordText(right.record) + ".";
+      let copy = DRAFTS[key].intro + "\n\n" + records + "\n\n";
       const difference = Math.abs(left.pointsPerGame - right.pointsPerGame);
       if (difference < 0.005) {
         copy += "They are level on regular-season scoring, at " + left.pointsPerGame.toFixed(2) + " points per game.";
       } else {
         const leader = left.pointsPerGame > right.pointsPerGame ? left : right;
         const other = leader === left ? right : left;
-        copy += leader.name + " has the scoring edge. " + leader.pointsPerGame.toFixed(2) + " points per game, against " + other.pointsPerGame.toFixed(2) + " for " + other.name + ".";
+        const totalDifference = Math.abs(left.record.pointsFor - right.record.pointsFor);
+        if (key === "bulge" && left.games === right.games && totalDifference < 10) {
+          copy += "Across " + left.games + " weeks, " + leader.name + " outscored " + other.name + " by " + totalDifference.toFixed(2) + " points. A statistical landslide, if you are an ant.";
+        } else if (sameRecord) {
+          copy += leader.name + " averaged " + difference.toFixed(2) + " more points per game. Same record. Different operating systems.";
+        } else {
+          copy += leader.name + " averaged " + difference.toFixed(2) + " more points per game. The records tell one story. The scoring tells another.";
+        }
       }
       return { names: [leftName, rightName], copy: copy, rows: rows };
     }
@@ -285,11 +296,13 @@
             : rank === 1
               ? "That " + (tiedForFirst ? "ties" : "is") + " the highest single-week playoff losing score in the archives."
               : "That ranks number " + rank + " among single-week playoff losing scores since 2012.";
-          copy = "Parting shots. Timmy.\n\nHe finished " + recordText(season.record) + ".\n\nIn the quarterfinal, he scored " + loss.score.toFixed(2) + ". " + loss.opponent + " scored " + loss.opponentScore.toFixed(2) + ". " + ranking +
+          copy = "Parting shots. Timmy.\n\nHe finished " + recordText(season.record) +
+            (scoringRank !== null ? " with the number " + scoringRank + " scoring team." : ".") +
+            "\n\nIn the quarterfinal, he scored " + loss.score.toFixed(2) + ". " + loss.opponent + " scored " + loss.opponentScore.toFixed(2) + ". " + ranking +
             "\n\nHis career regular-season record is now " + careerRecord + ". He reached the 2024 Busch Bowl. The résumé is growing. So is the grievance folder.";
           if (rank !== null) rows.push(["PLAYOFF LOSS SCORE RANK", "#" + rank, "—"]);
         } else {
-          copy = "And Vos.\n\nHe finished " + recordText(season.record) +
+          copy = "And Vos.\n\nHe " + (season.seed !== null ? "was the number " + season.seed + " seed at " : "finished ") + recordText(season.record) +
             (scoringRank !== null ? ", with the number " + scoringRank + " scoring team." : ". A season-long contender.") +
             "\n\nThen " + loss.opponent + " won their quarterfinal, " + loss.opponentScore.toFixed(2) + " to " + loss.score.toFixed(2) +
             ". A whole season looking dangerous. One afternoon becoming available for holiday plans." +
