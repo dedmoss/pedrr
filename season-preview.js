@@ -15,7 +15,7 @@
     return {
       names: [history.name, "Archive"],
       copy: timmy
-        ? "Parting shots. Timmy.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record and a 2024 Busch Bowl appearance. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
+        ? "Sam aka Timmy aka Walmart.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record and a 2024 Busch Bowl appearance. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
         : "And Vos.\n\nHe looked like a contender all season. Then the quarterfinals arrived.\n\nThrough 2025, he had ten playoff wins and one pink tank. Experience is useful. Unfortunately, the bracket does not award points for being a credible threat in October.\n\nThe live quarterfinal result is currently unavailable.",
       rows: [["REGULAR SEASON TO 2025", history.regularWins + "–" + history.regularLosses + (history.regularTies ? "–" + history.regularTies : ""), "—"], ["PLAYOFFS TO 2025", history.playoffWins + "–" + history.playoffLosses, "—"]],
       source: { provider: "PEDRR ESPN archives and commissioner-confirmed elimination", through: 2025, liveResultAvailable: false }
@@ -62,7 +62,7 @@
     if (!matchup) throw new Error("Unknown semifinal matchup.");
     return {
       names: matchup.names.slice(),
-      copy: matchup.title + "\n\n" + matchup.story + "\n\nLive season records are unavailable.",
+      copy: (key === "bulge" ? "Mung vs. The Tuggernaut. A Busch League classic.\n\n" : "") + matchup.story + "\n\nLive season records are unavailable.",
       rows: [["2026 NUMBERS", "Unavailable", "Unavailable"]],
       source: { provider: "Commissioner-confirmed matchup context", season: YEAR, scope: "Semifinal matchup story" }
     };
@@ -188,10 +188,11 @@
       const finished = left.games === periods && right.games === periods;
       const sameRecord = recordText(left.record) === recordText(right.record);
       const records = sameRecord
-        ? "Both " + (finished ? "finished " : "are ") + recordText(left.record) + "."
+        ? "Both " + (key === "moss" ? "Mosses " : "") + (finished ? "finished " : "are ") + recordText(left.record).replace(/–/g, "-") + "."
         : leftName + (finished ? " finished " : " is ") + recordText(left.record) + ". " + rightName + (finished ? " finished " : " is ") + recordText(right.record) + ".";
-      let copy = MATCHUPS[key].title + "\n\n" +
-        (key === "bulge" ? MATCHUPS[key].story + "\n\n" : "") + records + "\n\n";
+      let copy = key === "bulge"
+        ? "Mung vs. The Tuggernaut. A Busch League classic.\n\n"
+        : records + "\n\n";
       const difference = Math.abs(left.pointsPerGame - right.pointsPerGame);
       if (difference < 0.005) {
         copy += "They are level on regular-season scoring, at " + left.pointsPerGame.toFixed(2) + " points per game.";
@@ -298,7 +299,7 @@
             : rank === 1
               ? "That " + (tiedForFirst ? "ties" : "is") + " the highest single-week playoff losing score in the archives."
               : "That ranks number " + rank + " among single-week playoff losing scores since 2012.";
-          copy = "Parting shots. Timmy.\n\nHe finished " + recordText(season.record) +
+          copy = "Sam aka Timmy aka Walmart.\n\nHe finished " + recordText(season.record) +
             (scoringRank !== null ? " with the number " + scoringRank + " scoring team." : ".") +
             "\n\nIn the quarterfinal, he scored " + loss.score.toFixed(2) + ". " + loss.opponent + " scored " + loss.opponentScore.toFixed(2) + ". " + ranking +
             "\n\nHis career regular-season record is now " + careerRecord + ". He reached the 2024 Busch Bowl. The résumé is growing. So is the grievance folder.";

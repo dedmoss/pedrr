@@ -28,6 +28,9 @@
     next.disabled = index === stages.length - 1;
   }
   function characterDelay(char, position, text) {
+    if (stages[index].dataset.typing === "fast") {
+      return /[.!?]/.test(char) && (!text[position] || /\s/.test(text[position])) ? 100 : 8;
+    }
     let delay = 38 + (position % 4) * 2;
     const following = text[position];
     if (char === "…") delay += 2200;
@@ -43,7 +46,7 @@
     pos = 0; typed.textContent = ""; typed.classList.add("typing");
     phase = "typing"; update();
     if (reduced.matches) completeText();
-    else schedule(type, 650);
+    else schedule(type, stage.dataset.typing === "fast" ? 100 : 650);
   }
   function completeText() {
     const stage = stages[index];
