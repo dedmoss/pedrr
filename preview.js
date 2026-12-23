@@ -29,7 +29,8 @@
   }
   function characterDelay(char, position, text) {
     if (stages[index].dataset.typing === "fast") {
-      return /[.!?]/.test(char) && (!text[position] || /\s/.test(text[position])) ? 100 : 8;
+      if (char === "?") return 1100;
+      return /[.!]/.test(char) && (!text[position] || /\s/.test(text[position])) ? 100 : 8;
     }
     let delay = 38 + (position % 4) * 2;
     const following = text[position];
@@ -38,6 +39,13 @@
     else if (/[,;:]/.test(char)) delay += 260;
     else if (char === "\n" && following === "\n") delay += 700;
     return delay;
+  }
+  function writeCopy(target, text, title) {
+    if (!title) { target.textContent = text; return; }
+    const heading = document.createElement("strong");
+    heading.className = "preview-typed-title";
+    heading.textContent = text.slice(0, title.length);
+    target.replaceChildren(heading, document.createTextNode(text.slice(title.length)));
   }
   function beginText() {
     const stage = stages[index];
@@ -51,7 +59,7 @@
   function completeText() {
     const stage = stages[index];
     const typed = stage.querySelector(".preview-typed");
-    typed.textContent = chars.join(""); typed.classList.remove("typing");
+    writeCopy(typed, chars.join(""), stage.dataset.typedTitle); typed.classList.remove("typing");
     const reveal = stage.querySelector(".preview-reveal");
     if (reveal) reveal.classList.add("revealed");
     if (index === stages.length - 1) {
@@ -68,7 +76,8 @@
     if (!running || !preview.classList.contains("active")) return;
     if (pos >= chars.length) { completeText(); return; }
     const char = chars[pos++];
-    stages[index].querySelector(".preview-typed").textContent += char;
+    const stage = stages[index];
+    writeCopy(stage.querySelector(".preview-typed"), chars.slice(0, pos).join(""), stage.dataset.typedTitle);
     if (pos === chars.length) completeText();
     else schedule(type, characterDelay(char, pos, chars));
   }
@@ -78,7 +87,8 @@
     return el;
   }
   function renderSeason(stage, data) {
-    stage.querySelector(".preview-ghost").textContent = data.copy;
+    const title = stage.dataset.typedTitle;
+    writeCopy(stage.querySelector(".preview-ghost"), (title ? title + "\n\n" : "") + data.copy, title);
     const wrap = stage.querySelector(".preview-table-wrap");
     wrap.replaceChildren();
     const table = document.createElement("table");
