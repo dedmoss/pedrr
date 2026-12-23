@@ -656,7 +656,7 @@
   .preview-controls button:hover, .preview-controls button:focus-visible { color: var(--accent); }
   .preview-controls button:disabled { opacity: .35; cursor: default; }
   #preview-progress { margin-right: auto; font-size: 11px; }
-  .preview-stage[hidden] { display: none !important; }
+  .preview-stage[hidden], .preview-copy[hidden] { display: none !important; }
   .preview-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 0 30px; }
   .preview-stage.is-revealing { animation: preview-enter .45s ease both; }
   .preview-stage.is-leaving { animation: preview-exit .45s ease both; }
@@ -669,6 +669,7 @@
   .preview-copy { display: grid; color: var(--text); font-size: clamp(17px, 2vw, 25px); line-height: 1.65; max-width: 780px; margin: 0 0 18px; white-space: pre-wrap; }
   .preview-copy > span { grid-area: 1/1; }
   .preview-ghost { visibility: hidden; }
+  .preview-typed-title { font-size: 1em; font-weight: 700; }
   .preview-typed { color: var(--strong); overflow-wrap: anywhere; }
   .preview-typed.typing::after { content: "▌"; display: inline; color: var(--accent); animation: preview-cursor 1s steps(2,start) infinite; }
   @keyframes preview-cursor { to { visibility: hidden; } }
@@ -686,6 +687,10 @@
   .preview-stage th, .preview-stage td { width: auto !important; cursor: default; padding: 10px 8px; text-align: right; }
   .preview-stage th:nth-child(-n+2), .preview-stage td:nth-child(-n+2) { text-align: left; }
   .preview-stage .preview-win { color: var(--green); font-weight: 700; }
+  [data-season="moss"] .preview-scoring-total td { font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; line-height: 1.2; }
+  [data-season="moss"] .preview-scoring-gap td { font-size: 20px; font-weight: 700; }
+  [data-season="moss"] .preview-scoring-gap th, [data-season="moss"] .preview-scoring-gap td { border-bottom-color: var(--line); }
+  [data-season="moss"] .preview-scoring-leader { color: var(--green); }
   .preview-records { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; border-top: 1px solid var(--line); padding-top: 13px; }
   .preview-records span { display: block; font-size: 11px; color: var(--secondary); margin-bottom: 6px; }
   .preview-records strong { color: var(--strong); display: block; font-size: clamp(20px,3vw,30px); }
@@ -914,16 +919,22 @@ Let us now look at this week’s matchups.
 Two tickets to Busch Bowl XVII are available. Naughtyboyzzz. Please remain moderately calm.</span></p>
 
 </article>
-<article class="preview-stage" aria-label="Randy versus Matt · 2026 numbers" data-season="bulge" hidden>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">First. The Battle of the Bulge.
+<article class="preview-stage" aria-label="Randy versus Matt · 2026 numbers" data-season="bulge" data-typed-title="The Battle of the Bulge" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true"><strong class="preview-typed-title">The Battle of the Bulge</strong>
 
-Reading the 2026 regular season…</span><span class="preview-typed">First. The Battle of the Bulge.
+Mung vs. The Tuggernaut. A Busch League classic.
+
+Reading the 2026 regular season…</span><span class="preview-typed"><strong class="preview-typed-title">The Battle of the Bulge</strong>
+
+Mung vs. The Tuggernaut. A Busch League classic.
 
 Reading the 2026 regular season…</span></p>
   <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
 </article>
 <article class="preview-stage" aria-label="Mung’s recurring playoff charge" hidden>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Randy beat Mung by exactly 14.06 points in the 2015 semis. Then by 14.06 again for a pink tank in 2017.
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">In the 2015 semis, Randy beat Mung by 14.06 points.
+
+In 2017, Randy beat Mung in Busch Bowl VIII by exactly 14.06 points.
 
 Two playoff meetings. Two losses. Identical charges.
 
@@ -931,7 +942,9 @@ Mung. You appear to be subscribed to Randy.
 
 Cancellation requires one playoff win.
 
-This feature is currently unavailable.</span><span class="preview-typed">Randy beat Mung by exactly 14.06 points in the 2015 semis. Then by 14.06 again for a pink tank in 2017.
+This feature is currently unavailable.</span><span class="preview-typed">In the 2015 semis, Randy beat Mung by 14.06 points.
+
+In 2017, Randy beat Mung in Busch Bowl VIII by exactly 14.06 points.
 
 Two playoff meetings. Two losses. Identical charges.
 
@@ -942,38 +955,34 @@ Cancellation requires one playoff win.
 This feature is currently unavailable.</span></p>
   <div class="preview-reveal"><div class="preview-table-wrap"><table aria-label="Randy versus Matt playoff history"><thead><tr><th scope="col">THE RECORD</th><th scope="col">RANDY</th><th scope="col">MATT</th></tr></thead><tbody><tr><th scope="row">PLAYOFF WINS</th><td>2</td><td>0</td></tr></tbody></table></div></div>
 </article>
-<article class="preview-stage" aria-label="CMSH versus David · 2026 numbers" data-season="moss" hidden>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Now. Moss Bowl XXXI.
+<article class="preview-stage" aria-label="CMSH versus David · 2026 numbers" data-season="moss" data-typed-title="Moss Bowl XXXI" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true"><strong class="preview-typed-title">Moss Bowl XXXI</strong>
 
-Reading the 2026 regular season…</span><span class="preview-typed">Now. Moss Bowl XXXI.
+Reading the 2026 regular season…</span><span class="preview-typed"><strong class="preview-typed-title">Moss Bowl XXXI</strong>
 
 Reading the 2026 regular season…</span></p>
   <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
 </article>
-<article class="preview-stage" aria-label="The first playoff Moss Bowl" hidden>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Now. Accessing the historical record.
-
-The first playoff Moss Bowl was in 2010. CMSH was the number one seed. David was number four.
-
-The seedings suggested one outcome. The universe selected another.</span><span class="preview-typed">Now. Accessing the historical record.
-
-The first playoff Moss Bowl was in 2010. CMSH was the number one seed. David was number four.
-
-The seedings suggested one outcome. The universe selected another.</span></p>
-
-</article>
 <article class="preview-stage" aria-label="The Moss Bowl pattern" hidden>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">David won.
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">The first playoff Moss Bowl was in 2010.
 
-Nine years later, they met again in the semis. CMSH had a bye. David had 118.98 points.
+CMSH was the one seed. David was the four seed.
 
-CMSH had 102.66. The bye did not help.
+David won.
 
-Family harmony remained theoretical.</span><span class="preview-typed">David won.
+In 2019, CMSH had a bye. He faced David in the semis.
 
-Nine years later, they met again in the semis. CMSH had a bye. David had 118.98 points.
+David won again.
 
-CMSH had 102.66. The bye did not help.
+Family harmony remained theoretical.</span><span class="preview-typed">The first playoff Moss Bowl was in 2010.
+
+CMSH was the one seed. David was the four seed.
+
+David won.
+
+In 2019, CMSH had a bye. He faced David in the semis.
+
+David won again.
 
 Family harmony remained theoretical.</span></p>
 
@@ -994,10 +1003,14 @@ Three playoff Moss Bowls. Three wins for David. Now comes XXXI.
 CMSH has requested a new ending. Request pending.</span></p>
   <div class="preview-reveal"><div class="preview-table-wrap"><table aria-label="Moss Bowl playoff history"><thead><tr><th scope="col">THE RECORD</th><th scope="col">CMSH</th><th scope="col">DAVID</th></tr></thead><tbody><tr><th scope="row">PLAYOFF WINS</th><td>0</td><td>3</td></tr><tr><th scope="row">LAST YEAR’S SEMI</th><td>103.46</td><td>124.00</td></tr></tbody></table></div></div>
 </article>
-<article class="preview-stage" aria-label="Parting shots · Timmy" data-season="timmy" hidden>
-  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Parting shots. Timmy.
+<article class="preview-stage" aria-label="Sam aka Timmy aka Walmart" data-season="timmy" data-typed-title="Parting shots" hidden>
+  <p class="preview-copy"><span class="preview-ghost" aria-hidden="true"><strong class="preview-typed-title">Parting shots</strong>
 
-Reviewing the season and the historical record…</span><span class="preview-typed">Parting shots. Timmy.
+Sam aka Timmy aka Walmart.
+
+Reviewing the season and the historical record…</span><span class="preview-typed"><strong class="preview-typed-title">Parting shots</strong>
+
+Sam aka Timmy aka Walmart.
 
 Reviewing the season and the historical record…</span></p>
   <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
@@ -1010,7 +1023,7 @@ Reviewing the season and the historical record…</span><span class="preview-typ
 Reviewing the season and the historical record…</span></p>
   <div class="preview-reveal"><div class="preview-table-wrap"></div><button class="preview-action preview-season-retry" type="button" hidden>[ RETRY 2026 NUMBERS ]</button></div>
 </article>
-<article class="preview-stage" aria-label="Who will win?" hidden>
+<article class="preview-stage" aria-label="Who will win?" data-typing="fast" hidden>
   <p class="preview-copy"><span class="preview-ghost" aria-hidden="true">Who will win?
 
 Select a winner in each matchup. Submit your predictions to see how the naughtyboyz voted.

@@ -28,6 +28,10 @@
     next.disabled = index === stages.length - 1;
   }
   function characterDelay(char, position, text) {
+    if (stages[index].dataset.typing === "fast") {
+      if (char === "?") return 4000;
+      return /[.!]/.test(char) && (!text[position] || /\s/.test(text[position])) ? 100 : 8;
+    }
     let delay = 38 + (position % 4) * 2;
     const following = text[position];
     if (char === "…") delay += 2200;
@@ -36,6 +40,13 @@
     else if (char === "\n" && following === "\n") delay += 700;
     return delay;
   }
+  function writeCopy(target, text, title) {
+    if (!title) { target.textContent = text; return; }
+    const heading = document.createElement("strong");
+    heading.className = "preview-typed-title";
+    heading.textContent = text.slice(0, title.length);
+    target.replaceChildren(heading, document.createTextNode(text.slice(title.length)));
+  }
   function beginText() {
     const stage = stages[index];
     const typed = stage.querySelector(".preview-typed");
@@ -43,12 +54,12 @@
     pos = 0; typed.textContent = ""; typed.classList.add("typing");
     phase = "typing"; update();
     if (reduced.matches) completeText();
-    else schedule(type, 650);
+    else schedule(type, stage.dataset.typing === "fast" ? 100 : 650);
   }
   function completeText() {
     const stage = stages[index];
     const typed = stage.querySelector(".preview-typed");
-    typed.textContent = chars.join(""); typed.classList.remove("typing");
+    writeCopy(typed, chars.join(""), stage.dataset.typedTitle); typed.classList.remove("typing");
     const reveal = stage.querySelector(".preview-reveal");
     if (reveal) reveal.classList.add("revealed");
     if (index === stages.length - 1) {
@@ -65,7 +76,8 @@
     if (!running || !preview.classList.contains("active")) return;
     if (pos >= chars.length) { completeText(); return; }
     const char = chars[pos++];
-    stages[index].querySelector(".preview-typed").textContent += char;
+    const stage = stages[index];
+    writeCopy(stage.querySelector(".preview-typed"), chars.slice(0, pos).join(""), stage.dataset.typedTitle);
     if (pos === chars.length) completeText();
     else schedule(type, characterDelay(char, pos, chars));
   }
@@ -75,7 +87,8 @@
     return el;
   }
   function renderSeason(stage, data) {
-    stage.querySelector(".preview-ghost").textContent = data.copy;
+    const title = stage.dataset.typedTitle;
+    writeCopy(stage.querySelector(".preview-ghost"), (title ? title + "\n\n" : "") + data.copy, title);
     const wrap = stage.querySelector(".preview-table-wrap");
     wrap.replaceChildren();
     const table = document.createElement("table");
@@ -88,7 +101,16 @@
     const body = document.createElement("tbody");
     data.rows.forEach(function(row) {
       const tr = document.createElement("tr");
-      tr.append(cell("th", row[0], "row"), cell("td", row[1]), cell("td", row[2]));
+      const values = [cell("td", row[1]), cell("td", row[2])];
+      if (stage.dataset.season === "moss" && ["POINTS FOR", "SCORING GAP"].includes(row[0])) {
+        tr.classList.add(row[0] === "POINTS FOR" ? "preview-scoring-total" : "preview-scoring-gap");
+        const numbers = row.slice(1).map(Number);
+        const high = Math.max(...numbers.filter(Number.isFinite));
+        values.forEach(function(value, i) {
+          if (Number.isFinite(high) && numbers[i] === high) value.classList.add("preview-scoring-leader");
+        });
+      }
+      tr.append(cell("th", row[0], "row"), ...values);
       body.append(tr);
     });
     table.append(body); wrap.append(table);
