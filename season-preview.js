@@ -18,8 +18,8 @@
     return {
       names: [history.name, "Archive"],
       copy: timmy
-        ? "Sam aka Timmy aka Walmart.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record and a Busch Bowl XV appearance. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
-        : "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nHe was supposed to spend the draft on the roof. ASSCOM told Mama Moss. Sentence suspended.\n\nPerhaps Zezel was doing the punishing.",
+        ? "Sam aka Timmy aka Walmart.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record. He reached Busch Bowl XV, only to lose to Peter. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
+        : "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHe already has a pink tank. That does not make this exit feel any less rude.",
       rows: [["REGULAR SEASON TO 2025", history.regularWins + "–" + history.regularLosses + (history.regularTies ? "–" + history.regularTies : ""), "—"], ["PLAYOFFS TO 2025", history.playoffWins + "–" + history.playoffLosses, "—"]],
       source: { provider: "PEDRR ESPN archives and commissioner-confirmed elimination", through: 2025, liveResultAvailable: false }
     };
@@ -27,8 +27,7 @@
   const MATCHUPS = {
     moss: {
       names: ["CMSH", "David"],
-      title: "Moss Bowl XXXI.",
-      story: "CMSH drafted Christian McCaffrey over James Cook. Cook landed with David. That choice could decide which Moss goes to Busch Bowl XVII."
+      title: "Moss Bowl XXXI."
     },
     bulge: {
       names: ["Randy", "Matt"],
@@ -65,7 +64,9 @@
     if (!matchup) throw new Error("Unknown semifinal matchup.");
     return {
       names: matchup.names.slice(),
-      copy: (key === "bulge" ? "Mung vs. The Tuggernaut. A Busch League classic.\n\n" : "") + matchup.story + "\n\nLive season records are unavailable.",
+      copy: key === "moss"
+        ? "The scoring comparison is temporarily unavailable. Please retry the season numbers."
+        : "Mung vs. The Tuggernaut. A Busch League classic.\n\n" + matchup.story + "\n\nLive season records are unavailable.",
       rows: [["2026 NUMBERS", "Unavailable", "Unavailable"]],
       source: { provider: "Commissioner-confirmed matchup context", season: YEAR, scope: "Semifinal matchup story" }
     };
@@ -230,13 +231,15 @@
         };
         rows.splice(1, rows.length - 1,
           ["POINTS FOR", left.record.pointsFor.toFixed(2), right.record.pointsFor.toFixed(2)],
+          ["SCORING GAP", left.record.pointsFor > right.record.pointsFor ? "+" + (left.record.pointsFor - right.record.pointsFor).toFixed(2) : "—",
+            right.record.pointsFor > left.record.pointsFor ? "+" + (right.record.pointsFor - left.record.pointsFor).toFixed(2) : "—"],
           ["POINTS PER GAME", left.pointsPerGame.toFixed(2), right.pointsPerGame.toFixed(2)],
           ["2026 SCORING RANK", "#" + scoringRank(left), "#" + scoringRank(right)],
           ["VS LEAGUE AVERAGE", relativeAverage(left), relativeAverage(right)]);
         copy += rightName + " had the " + ordinal(historicalRank) + "-highest scoring average in league history. " +
           leftName + " ranked " + ordinal(scoringRank(left)) + " this year" +
           (left.pointsPerGame < leagueAverage ? ", below league average." : ".") +
-          (sameRecord ? " Same record. Different operating systems." : "") + "\n\n" + MATCHUPS[key].story;
+          (sameRecord ? "\n\nSame record. Different operating systems." : "");
         return { names: [leftName, rightName], copy: copy, rows: rows };
       }
       const difference = Math.abs(left.pointsPerGame - right.pointsPerGame);
@@ -254,7 +257,6 @@
           copy += leader.name + " averaged " + difference.toFixed(2) + " more points per game. The records tell one story. The scoring tells another.";
         }
       }
-      if (key === "moss") copy += "\n\n" + MATCHUPS[key].story;
       return { names: [leftName, rightName], copy: copy, rows: rows };
     }
 
@@ -348,11 +350,11 @@
           copy = "Sam aka Timmy aka Walmart.\n\nHe finished " + recordText(season.record) +
             (scoringRank !== null ? " with the number " + scoringRank + " scoring team." : ".") +
             "\n\nIn the quarterfinal, he scored " + loss.score.toFixed(2) + ". " + loss.opponent + " scored " + loss.opponentScore.toFixed(2) + ". " + ranking +
-            "\n\nHis career regular-season record is now " + careerRecord + ". He reached Busch Bowl XV. The résumé is growing. So is the grievance folder.";
+            "\n\nHis career regular-season record is now " + careerRecord + ". He reached Busch Bowl XV, only to lose to Peter. The résumé is growing. So is the grievance folder.";
           if (rank !== null) rows.push(["PLAYOFF LOSS SCORE RANK", "#" + rank, "—"]);
         } else {
           copy = "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to " + loss.opponent + "." +
-            "\n\nHe was supposed to spend the draft on the roof. ASSCOM told Mama Moss. Sentence suspended.\n\nPerhaps Zezel was doing the punishing.";
+            "\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHe already has a pink tank. That does not make this exit feel any less rude.";
           if (scoringRank !== null) rows.push(["2026 SCORING RANK", "#" + scoringRank, opponentRank === null ? "—" : "#" + opponentRank]);
         }
         result[key] = {

@@ -29,7 +29,7 @@
   }
   function characterDelay(char, position, text) {
     if (stages[index].dataset.typing === "fast") {
-      if (char === "?") return 1100;
+      if (char === "?") return 4000;
       return /[.!]/.test(char) && (!text[position] || /\s/.test(text[position])) ? 100 : 8;
     }
     let delay = 38 + (position % 4) * 2;
@@ -101,7 +101,16 @@
     const body = document.createElement("tbody");
     data.rows.forEach(function(row) {
       const tr = document.createElement("tr");
-      tr.append(cell("th", row[0], "row"), cell("td", row[1]), cell("td", row[2]));
+      const values = [cell("td", row[1]), cell("td", row[2])];
+      if (stage.dataset.season === "moss" && ["POINTS FOR", "SCORING GAP"].includes(row[0])) {
+        tr.classList.add(row[0] === "POINTS FOR" ? "preview-scoring-total" : "preview-scoring-gap");
+        const numbers = row.slice(1).map(Number);
+        const high = Math.max(...numbers.filter(Number.isFinite));
+        values.forEach(function(value, i) {
+          if (Number.isFinite(high) && numbers[i] === high) value.classList.add("preview-scoring-leader");
+        });
+      }
+      tr.append(cell("th", row[0], "row"), ...values);
       body.append(tr);
     });
     table.append(body); wrap.append(table);
