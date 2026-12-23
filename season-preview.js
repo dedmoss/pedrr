@@ -3,9 +3,10 @@
 
   const YEAR = 2026;
   const HISTORICAL_LOSS_SCORES = [128.6,113.16,112.94,110.18,109.9,109.86,105.9,105.86,103.94,103.92,103.88,103.46,102.66,102.66,102.46,102.08,100.38,99.86,99.52,99.14,97.76,97.72,97.16,96.66,96.48,95.5,95.14,93.88,93.48,93.26,93.16,93.16,92.9,92.76,90.18,89.92,89.08,87.52,87.16,87.04,86.66,86.44,86.2,86.18,85.52,82.02,81.46,80.7,79.92,79.18,79.08,78.86,76.94,75.58,75.3,75.12,73.94,72.72,71.72,67.98,66.8,66.16,63.32,61.9,61.44,59.42,58.56,57.34,49.44,44.7];
-  // Regular-season points per game from the 190 archived team-seasons, 2010–2025.
+  // Official regular-season standings totals per game, 190 team-seasons, 2010–2025.
+  // Final standings resolve discrepancies in the archived 2011 game scores.
   // Use averages because regular seasons have ranged from 12 to 14 games.
-  const HISTORICAL_SEASON_PPG = [111.01076923076923,110.48615384615385,108.35714285714285,107.83333333333333,106.76307692307692,106.70461538461538,106.4446153846154,106.41666666666667,106.13538461538464,105.37076923076921,105.3046153846154,105.30153846153846,104.96000000000001,104.89428571428572,104.84153846153846,104.69538461538461,104.13692307692307,104.00461538461539,103.24307692307693,103.24,102.88461538461542,102.57857142857142,102.54714285714286,102.20153846153848,102.16615384615385,101.57846153846153,101.57714285714285,101.20153846153848,100.88142857142859,100.63384615384618,100.24285714285715,100.11,100.05384615384618,100.00714285714285,99.98714285714286,99.84461538461537,99.45846153846153,99.43571428571428,99.40285714285714,98.94857142857143,98.26307692307691,98.23076923076923,98.10714285714288,98.05714285714284,97.81428571428572,97.74714285714285,97.74153846153847,97.39384615384614,97.04307692307692,96.56923076923076,96.46000000000001,96.35846153846154,96.27384615384616,96.14153846153847,96.12571428571428,95.99428571428572,95.82153846153845,95.79384615384615,95.56307692307693,95.54857142857144,95.41230769230768,95.27230769230769,95,94.79428571428572,94.72461538461538,94.67857142857142,94.62428571428572,94.37999999999998,94.35692307692307,94.12285714285713,94.01,93.94714285714285,93.75,93.60571428571428,93.32285714285715,93.02153846153848,92.97384615384618,92.76285714285713,92.68615384615386,92.55384615384618,92.41666666666667,92.35714285714286,91.99076923076925,91.74923076923079,91.5646153846154,91.44461538461539,91.43384615384615,91.40307692307692,91.39846153846153,91.15384615384616,90.95230769230768,90.9514285714286,90.74,90.73846153846155,90.67076923076925,90.66461538461537,90.60428571428572,90.55230769230768,90.51428571428573,90.45538461538462,90.30857142857143,90.23000000000002,90.07692307692308,90.02428571428571,89.86857142857141,89.5,89.14285714285715,89.13285714285713,89.07714285714287,89.07076923076923,88.84461538461537,88.74714285714286,88.74153846153847,88.41666666666667,88.36615384615385,88.1923076923077,88.08615384615383,87.90615384615384,87.83428571428571,87.76461538461537,87.74428571428572,87.72769230769231,87.65230769230767,87.64285714285712,87.57142857142857,87.5476923076923,87.51076923076923,87.50461538461538,87.47846153846154,87.23076923076923,87.07076923076926,86.9846153846154,86.87692307692308,86.69384615384615,86.65571428571427,86.53846153846153,86.40923076923076,86.33333333333333,86.32615384615386,86.30857142857144,86.29538461538462,86.1657142857143,86.14999999999999,85.92307692307692,85.83692307692309,85.80923076923077,85.4846153846154,85.45538461538462,85.3042857142857,85.14,85.01230769230772,84.9814285714286,84.22,84.19692307692307,84.16153846153846,84.12307692307694,84.10153846153844,83.52307692307691,83.35846153846154,83.14615384615384,83.03714285714285,82.92153846153847,82.46857142857142,82.39846153846155,81.96153846153847,81.75,81.7476923076923,81.41384615384615,81.32714285714287,80.81846153846155,80.78307692307693,80.6676923076923,80.58333333333333,80.12461538461538,80.08333333333333,80.0076923076923,79.49230769230768,79.24461538461539,79.08333333333333,78.92307692307692,78.75571428571428,78.42461538461538,77.39428571428572,74.3076923076923,74.20571428571428,73.41666666666667,72.46153846153847,70.77230769230769,68.41666666666667,64.88615384615383];
+  const HISTORICAL_SEASON_PPG = [111.01076923076923,110.48615384615385,108.35714285714285,107.41666666666667,106.76307692307692,106.70461538461538,106.4446153846154,106.13538461538464,106,105.37076923076921,105.3046153846154,105.30153846153846,104.96000000000001,104.89428571428572,104.84153846153846,104.69538461538461,104.13692307692307,104.00461538461539,103.24307692307693,103.24,102.88461538461542,102.57857142857142,102.54714285714286,102.20153846153848,102.16615384615385,101.57846153846153,101.57714285714285,101.20153846153848,100.88142857142859,100.63384615384618,100.24285714285715,100.11,100.05384615384618,100.00714285714285,99.98714285714286,99.84461538461537,99.45846153846153,99.43571428571428,99.40285714285714,98.94857142857143,98.26307692307691,98.23076923076923,98.10714285714288,98.05714285714284,97.81428571428572,97.74714285714285,97.74153846153847,97.39384615384614,97.04307692307692,96.56923076923076,96.46000000000001,96.35846153846154,96.27384615384616,96.14153846153847,96.12571428571428,95.99428571428572,95.82153846153845,95.79384615384615,95.56307692307693,95.54857142857144,95.41230769230768,95.27230769230769,95,94.79428571428572,94.72461538461538,94.67857142857142,94.62428571428572,94.37999999999998,94.35692307692307,94.12285714285713,94.01,93.94714285714285,93.75,93.60571428571428,93.32285714285715,93.02153846153848,92.97384615384618,92.76285714285713,92.68615384615386,92.55384615384618,92.35714285714286,91.99076923076925,91.74923076923079,91.58333333333333,91.5646153846154,91.44461538461539,91.43384615384615,91.40307692307692,91.39846153846153,91.15384615384616,90.95230769230768,90.9514285714286,90.74,90.73846153846155,90.67076923076925,90.66461538461537,90.60428571428572,90.55230769230768,90.51428571428573,90.45538461538462,90.30857142857143,90.23000000000002,90.07692307692308,90.02428571428571,89.86857142857141,89.14285714285715,89.13285714285713,89.07714285714287,89.07076923076923,88.84461538461537,88.74714285714286,88.74153846153847,88.66666666666667,88.36615384615385,88.1923076923077,88.08615384615383,87.90615384615384,87.83428571428571,87.76461538461537,87.74428571428572,87.72769230769231,87.65230769230767,87.64285714285712,87.58333333333333,87.57142857142857,87.5476923076923,87.51076923076923,87.50461538461538,87.47846153846154,87.23076923076923,87.07076923076926,86.9846153846154,86.87692307692308,86.69384615384615,86.65571428571427,86.53846153846153,86.40923076923076,86.32615384615386,86.30857142857144,86.29538461538462,86.1657142857143,86.14999999999999,85.92307692307692,85.91666666666667,85.83692307692309,85.80923076923077,85.4846153846154,85.45538461538462,85.3042857142857,85.14,85.01230769230772,84.9814285714286,84.22,84.19692307692307,84.16153846153846,84.12307692307694,84.10153846153844,83.52307692307691,83.35846153846154,83.14615384615384,83.03714285714285,82.92153846153847,82.46857142857142,82.39846153846155,81.96153846153847,81.7476923076923,81.41384615384615,81.33333333333333,81.32714285714287,80.81846153846155,80.78307692307693,80.6676923076923,80.12461538461538,80.0076923076923,79.75,79.49230769230768,79.24461538461539,78.92307692307692,78.75571428571428,78.66666666666667,78.42461538461538,78.41666666666667,77.39428571428572,74.3076923076923,74.20571428571428,72.58333333333333,72.46153846153847,70.77230769230769,68,64.88615384615383];
   const PARTING_HISTORY = {
     timmy: { name: "Timmy", regularWins: 33, regularLosses: 23, regularTies: 0, playoffWins: 1, playoffLosses: 2, titles: 0 },
     vos: { name: "Vos", regularWins: 108, regularLosses: 102, regularTies: 2, playoffWins: 10, playoffLosses: 6, titles: 1 }
@@ -19,7 +20,7 @@
       names: [history.name, "Archive"],
       copy: timmy
         ? "Sam aka Timmy aka Walmart.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record. He reached Busch Bowl XV, only to lose to Peter. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
-        : "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHe already has a pink tank. That does not make this exit feel any less rude.",
+        : "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHis calendar has been updated without his consent.",
       rows: [["REGULAR SEASON TO 2025", history.regularWins + "–" + history.regularLosses + (history.regularTies ? "–" + history.regularTies : ""), "—"], ["PLAYOFFS TO 2025", history.playoffWins + "–" + history.playoffLosses, "—"]],
       source: { provider: "PEDRR ESPN archives and commissioner-confirmed elimination", through: 2025, liveResultAvailable: false }
     };
@@ -183,8 +184,11 @@
     const leagueAverage = completeLeagueScoring
       ? leagueScoring.reduce(function(sum, team) { return sum + team.average; }, 0) / leagueScoring.length : null;
     function ordinal(value) {
-      return ["", "first", "second", "third", "fourth", "fifth", "sixth",
-        "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"][value] || String(value);
+      const word = ["", "first", "second", "third", "fourth", "fifth", "sixth",
+        "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"][value];
+      if (word) return word;
+      const ending = value % 100;
+      return value + (ending >= 11 && ending <= 13 ? "th" : ["th", "st", "nd", "rd"][value % 10] || "th");
     }
 
     function matchup(leftName, rightName, key) {
@@ -211,20 +215,20 @@
       const finished = left.games === periods && right.games === periods;
       const sameRecord = recordText(left.record) === recordText(right.record);
       const records = sameRecord
-        ? "Both " + (key === "moss" ? "Mosses " : "") + (finished ? "finished " : "are ") + recordText(left.record).replace(/–/g, "-") + "."
+        ? (key === "moss" ? "This year, both Mosses " : "Both ") + (finished ? "finished " : "are ") + recordText(left.record).replace(/–/g, "-") + "."
         : leftName + (finished ? " finished " : " is ") + recordText(left.record) + ". " + rightName + (finished ? " finished " : " is ") + recordText(right.record) + ".";
       let copy = key === "bulge"
         ? "Mung vs. The Tuggernaut. A Busch League classic.\n\n"
         : records + "\n\n";
       if (key === "moss" && finished && completeLeagueScoring) {
-        const scoringRank = function(team) {
-          return 1 + leagueScoring.filter(function(other) { return other.points > team.record.pointsFor + 0.005; }).length;
+        const historicalRank = function(subject) {
+          return 1 + HISTORICAL_SEASON_PPG.filter(function(average) {
+            return average > subject.pointsPerGame + 0.0000001;
+          }).length + leagueScoring.filter(function(team) {
+            return team.average > subject.pointsPerGame + 0.0000001;
+          }).length;
         };
-        const historicalRank = 1 + HISTORICAL_SEASON_PPG.filter(function(average) {
-          return average > right.pointsPerGame + 0.0000001;
-        }).length + leagueScoring.filter(function(team) {
-          return team.average > right.pointsPerGame + 0.0000001;
-        }).length;
+        const historicalCount = HISTORICAL_SEASON_PPG.length + leagueScoring.length;
         const relativeAverage = function(team) {
           const difference = (team.pointsPerGame / leagueAverage - 1) * 100;
           return (difference >= 0 ? "+" : "") + difference.toFixed(1) + "%";
@@ -234,11 +238,10 @@
           ["SCORING GAP", left.record.pointsFor > right.record.pointsFor ? "+" + (left.record.pointsFor - right.record.pointsFor).toFixed(2) : "—",
             right.record.pointsFor > left.record.pointsFor ? "+" + (right.record.pointsFor - left.record.pointsFor).toFixed(2) : "—"],
           ["POINTS PER GAME", left.pointsPerGame.toFixed(2), right.pointsPerGame.toFixed(2)],
-          ["2026 SCORING RANK", "#" + scoringRank(left), "#" + scoringRank(right)],
+          ["ALL-TIME PPG RANK", "#" + historicalRank(left) + " / " + historicalCount, "#" + historicalRank(right) + " / " + historicalCount],
           ["VS LEAGUE AVERAGE", relativeAverage(left), relativeAverage(right)]);
-        copy += rightName + " had the " + ordinal(historicalRank) + "-highest scoring average in league history. " +
-          leftName + " ranked " + ordinal(scoringRank(left)) + " this year" +
-          (left.pointsPerGame < leagueAverage ? ", below league average." : ".") +
+        copy += rightName + " had the " + ordinal(historicalRank(right)) + "-highest scoring average in league history.\n\n" +
+          leftName + " had the " + ordinal(historicalRank(left)) + "." +
           (sameRecord ? "\n\nSame record. Different operating systems." : "");
         return { names: [leftName, rightName], copy: copy, rows: rows };
       }
@@ -346,7 +349,7 @@
             ? "The single-week record ranking is unavailable."
             : rank === 1
               ? "That " + (tiedForFirst ? "ties" : "is") + " the highest single-week playoff losing score in the archives."
-              : "That ranks number " + rank + " among single-week playoff losing scores since 2012.";
+              : "That ranks #" + rank + " among single-week playoff losing scores since 2012.";
           copy = "Sam aka Timmy aka Walmart.\n\nHe finished " + recordText(season.record) +
             (scoringRank !== null ? " with the number " + scoringRank + " scoring team." : ".") +
             "\n\nIn the quarterfinal, he scored " + loss.score.toFixed(2) + ". " + loss.opponent + " scored " + loss.opponentScore.toFixed(2) + ". " + ranking +
@@ -354,7 +357,7 @@
           if (rank !== null) rows.push(["PLAYOFF LOSS SCORE RANK", "#" + rank, "—"]);
         } else {
           copy = "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to " + loss.opponent + "." +
-            "\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHe already has a pink tank. That does not make this exit feel any less rude.";
+            "\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHis calendar has been updated without his consent.";
           if (scoringRank !== null) rows.push(["2026 SCORING RANK", "#" + scoringRank, opponentRank === null ? "—" : "#" + opponentRank]);
         }
         result[key] = {

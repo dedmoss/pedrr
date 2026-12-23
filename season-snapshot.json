@@ -6,7 +6,7 @@
       "CMSH",
       "David"
     ],
-    "copy": "Both Mosses finished 9-5.\n\nDavid had the third-highest scoring average in league history. CMSH ranked seventh this year, below league average.\n\nSame record. Different operating systems.",
+    "copy": "This year, both Mosses finished 9-5.\n\nDavid had the third-highest scoring average in league history.\n\nCMSH had the 88th.\n\nSame record. Different operating systems.",
     "rows": [
       [
         "RECORD",
@@ -29,9 +29,9 @@
         "110.00"
       ],
       [
-        "2026 SCORING RANK",
-        "#7",
-        "#1"
+        "ALL-TIME PPG RANK",
+        "#88 / 202",
+        "#3 / 202"
       ],
       [
         "VS LEAGUE AVERAGE",
@@ -80,7 +80,7 @@
         "Timmy",
         "CMSH"
       ],
-      "copy": "Sam aka Timmy aka Walmart.\n\nHe finished 8–6 with the number 2 scoring team.\n\nIn the quarterfinal, he scored 123.30. CMSH scored 126.50. That ranks number 2 among single-week playoff losing scores since 2012.\n\nHis career regular-season record is now 41–29. He reached Busch Bowl XV, only to lose to Peter. The résumé is growing. So is the grievance folder.",
+      "copy": "Sam aka Timmy aka Walmart.\n\nHe finished 8–6 with the number 2 scoring team.\n\nIn the quarterfinal, he scored 123.30. CMSH scored 126.50. That ranks #2 among single-week playoff losing scores since 2012.\n\nHis career regular-season record is now 41–29. He reached Busch Bowl XV, only to lose to Peter. The résumé is growing. So is the grievance folder.",
       "rows": [
         [
           "QUARTERFINAL",
@@ -119,7 +119,7 @@
         "Vos",
         "Randy"
       ],
-      "copy": "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHe already has a pink tank. That does not make this exit feel any less rude.",
+      "copy": "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHis calendar has been updated without his consent.",
       "rows": [
         [
           "QUARTERFINAL",
