@@ -20,7 +20,7 @@
       names: [history.name, "Archive"],
       copy: timmy
         ? "Sam aka Timmy aka Walmart.\n\nHis quarterfinal run is over.\n\nThrough 2025, his first four seasons produced a 33–23 regular-season record. He reached Busch Bowl XV, only to lose to Peter. A promising résumé. Unfortunately, the bracket does not accept résumés.\n\nThe live quarterfinal score and its record ranking are currently unavailable."
-        : "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHis calendar has been updated without his consent.",
+        : "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to Randy.\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nAlso somebody punish this guy.",
       rows: [["REGULAR SEASON TO 2025", history.regularWins + "–" + history.regularLosses + (history.regularTies ? "–" + history.regularTies : ""), "—"], ["PLAYOFFS TO 2025", history.playoffWins + "–" + history.playoffLosses, "—"]],
       source: { provider: "PEDRR ESPN archives and commissioner-confirmed elimination", through: 2025, liveResultAvailable: false }
     };
@@ -357,7 +357,7 @@
           if (rank !== null) rows.push(["PLAYOFF LOSS SCORE RANK", "#" + rank, "—"]);
         } else {
           copy = "And Vos.\n\nHe looked like a contender all season. Then he lost his bye. Then he lost to " + loss.opponent + "." +
-            "\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nHis calendar has been updated without his consent.";
+            "\n\nA whole season looking dangerous. One afternoon becoming available for holiday plans.\n\nAlso somebody punish this guy.";
           if (scoringRank !== null) rows.push(["2026 SCORING RANK", "#" + scoringRank, opponentRank === null ? "—" : "#" + opponentRank]);
         }
         result[key] = {
