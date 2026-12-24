@@ -240,8 +240,8 @@
           ["POINTS PER GAME", left.pointsPerGame.toFixed(2), right.pointsPerGame.toFixed(2)],
           ["ALL-TIME PPG RANK", "#" + historicalRank(left) + " / " + historicalCount, "#" + historicalRank(right) + " / " + historicalCount],
           ["VS LEAGUE AVERAGE", relativeAverage(left), relativeAverage(right)]);
-        copy += rightName + " had the " + ordinal(historicalRank(right)) + "-highest scoring average in league history.\n\n" +
-          leftName + " had the " + ordinal(historicalRank(left)) + "." +
+        copy += rightName + " had the " + ordinal(historicalRank(right)) + "-highest scoring average in league history: " + right.pointsPerGame.toFixed(2) + " PPG.\n\n" +
+          leftName + " had the " + ordinal(historicalRank(left)) + ": " + left.pointsPerGame.toFixed(2) + " PPG." +
           (sameRecord ? "\n\nSame record. Different operating systems." : "");
         return { names: [leftName, rightName], copy: copy, rows: rows };
       }
