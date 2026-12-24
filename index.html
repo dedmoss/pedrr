@@ -740,7 +740,7 @@
 
 <div class="app">
   <aside class="sidebar">
-    <div class="brand">BUSCH LEAGUE ARCHIVES 2010-2025</div>
+    <div class="brand">BUSCH LEAGUE ARCHIVES 2010-2026</div>
 
     <nav class="menu" aria-label="League records">
       <button class="nav-btn active" data-view="leaderboard-view" data-title="Regular Season">[ REGULAR SEASON ]</button>
@@ -761,7 +761,8 @@
       </nav>
       <div class="sidebar-meta">
         ESPN LEAGUE 530294<br>
-        ARCHIVE 2010-2025<br>
+        REGULAR SEASON THROUGH 2026<br>
+        PLAYOFF ARCHIVE THROUGH 2025<br>
         NAUGHTYBOYZ FOREVER
       </div>
     </div>
@@ -1049,10 +1050,7 @@ Your compliance has been appreciated.</span></p>
 </div>
 
 <script>
-const ARCHIVE_FILES = [
-  "busch-league-history-2010-2018.json",
-  "busch-league-history-2019-2025.json"
-];
+const ARCHIVE_FILES = ["busch-league-history.json"];
 
 const LIVE_SEASON = 2026;
 const LIVE_LEAGUE_ID = "530294";
@@ -2001,7 +1999,9 @@ async function buildSite() {
       });
     });
 
-    losers.push({ ...CONFIRMED_2026_LOSER });
+    if (!losers.some(function(loser) { return loser.year === LIVE_SEASON; })) {
+      losers.push({ ...CONFIRMED_2026_LOSER });
+    }
     renderLosers(losers);
 
     headToHeadGames = allGames.slice();
