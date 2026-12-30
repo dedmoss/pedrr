@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.x" },
-  "scripts": { "build": "node scripts/check-poll.mjs && node scripts/build-season.mjs" },
-  "dependencies": { "@vercel/blob": "3.0.0" }
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/check-poll.mjs && node scripts/check-bowl-poll.mjs && node scripts/build-season.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
 }

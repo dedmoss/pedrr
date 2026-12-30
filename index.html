@@ -735,6 +735,7 @@
     .preview-shell { min-height: 620px; }
   }
 </style>
+<link rel="stylesheet" href="/bowl-preview.css">
 </head>
 <body>
 
@@ -752,7 +753,8 @@
     </nav>
 
     <nav class="semifinal-nav" aria-label="2026 postseason preview">
-      <button class="nav-btn" data-view="semifinals-preview-view" data-title="Semi Finals Preview">[ SEMI FINALS PREVIEW ]</button>
+      <button class="nav-btn bowl-tab" data-view="bowl-preview-view" data-title="Busch Bowl XVII Preview">[ BUSCH BOWL PREVIEW ]</button>
+      <button class="nav-btn semi-archive-tab" data-view="semifinals-preview-view" data-title="Semi Finals Preview">[ SEMI FINALS PREVIEW ]</button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -905,6 +907,280 @@
         <tbody id="losers-rows"></tbody>
       </table>
     </section>
+<section id="bowl-preview-view" class="view" aria-label="Busch Bowl XVII preview">
+  <div class="bowl-shell">
+    <div class="bowl-toolbar" aria-label="Championship preview controls">
+      <span id="bowl-progress" class="bowl-status" role="status">PEDRR // BUSCH BOWL XVII</span>
+      <button id="bowl-back" type="button">[ BACK ]</button>
+      <button id="bowl-pause" type="button">[ PAUSE ]</button>
+      <button id="bowl-next" type="button">[ NEXT ]</button>
+      <button id="bowl-all" type="button">[ READ ALL ]</button>
+      <button id="bowl-replay" type="button">[ REPLAY ]</button>
+    </div>
+    <div class="bowl-track" id="bowl-track" aria-label="Jump to chapter"></div>
+    <div id="bowl-story">
+      <article class="bowl-stage" data-chapter="The tiebreaker">
+        <p class="bowl-label">2026 Championship · Week 17</p>
+        <h1>BUSCH BOWL XVII<br>THE TIEBREAKER.</h1>
+        <div class="bowl-hero">
+          <p class="bowl-hero-label">ONE PINK TANK REMAINS</p>
+          <div class="bowl-big-match">
+            <div class="bowl-team"><strong>DAVID</strong><small>Lamb of Godwin</small><span>#1 SEED · 9–5</span></div>
+            <div class="bowl-vs">VS</div>
+            <div class="bowl-team"><strong>RANDY</strong><small>Nailor? I Hardly Know Her</small><span>#6 SEED · 8–6</span></div>
+          </div>
+          <div class="bowl-tiebreak"><strong>11</strong><div>ALL-TIME WINS<br>22 MEETINGS</div><strong>11</strong></div>
+        </div>
+        <p class="bowl-copy">Hello. I am Pedrr. Thank you for your compliance.
+
+Sixteen completed seasons of Busch League history. Twenty-two meetings between these two men, including 2026. Eleven wins each.
+
+Naturally, we will settle this over a pink tank top.</p>
+      </article>
+      <article class="bowl-stage" data-chapter="The survivors" hidden>
+        <p class="bowl-label">Week 16 · Semifinals</p>
+        <h2>THE SURVIVORS.</h2>
+        <p class="bowl-copy">Moss Bowl XXXI and the Battle of the Bulge are complete.
+
+David survived another family reunion. Randy renewed an old subscription.
+
+The third-place game is now open for business.</p>
+        <div class="bowl-board bowl-grid2">
+          <div class="bowl-box">
+            <h3>Moss Bowl XXXI</h3>
+            <div class="bowl-stat is-winner"><span>#1 David</span><strong class="bowl-val">99.44</strong></div>
+            <div class="bowl-stat"><span>#4 CMSH</span><strong class="bowl-val">88.60</strong></div>
+            <p class="bowl-note">DAVID +10.84 · Isaiah Likely: 15.60</p>
+          </div>
+          <div class="bowl-box">
+            <h3>The Battle of the Bulge</h3>
+            <div class="bowl-stat is-winner"><span>#6 Randy</span><strong class="bowl-val">106.74</strong></div>
+            <div class="bowl-stat"><span>#2 Matt</span><strong class="bowl-val">98.12</strong></div>
+            <p class="bowl-note">RANDY +8.62 · Samaje Perine: 28.60</p>
+          </div>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="The numbers" hidden>
+        <p class="bowl-label">The regular season · 14 games</p>
+        <h2>THE MACHINE.<br>THE SIX SEED.</h2>
+        <p class="bowl-copy">David scored more regular-season points than anyone in Busch League history. His 110.00 points per game rank third out of 202 team-seasons.
+
+Randy, the six seed, was actually the league's fourth-highest scorer.
+
+One of these men has been underseeded. The other has been overqualified.</p>
+        <div class="bowl-board">
+          <div class="bowl-box">
+            <h3>REGULAR-SEASON SCORING</h3>
+            <div class="bowl-bar-compare">
+              <div class="bowl-bar-row"><span>David</span><div class="bowl-bar-base"><span class="bowl-bar-fill" style="width:100%"></span></div><b>1,539.98</b></div>
+              <div class="bowl-bar-row"><span>Randy</span><div class="bowl-bar-base"><span class="bowl-bar-fill randy" style="width:89.88%"></span></div><b>1,384.28</b></div>
+            </div>
+            <p class="bowl-note">155.70-point gap · 11.12 points per game</p>
+          </div>
+          <div class="bowl-table-wrap"><table aria-label="2026 regular season comparison">
+            <thead><tr><th scope="col">2026</th><th scope="col">DAVID</th><th scope="col">RANDY</th></tr></thead><tbody>
+            <tr><th scope="row">Seed</th><td>1</td><td>6</td></tr>
+            <tr><th scope="row">Record</th><td>9–5</td><td>8–6</td></tr>
+            <tr><th scope="row">Scoring rank</th><td class="bowl-table-highlight">#1</td><td>#4</td></tr>
+            <tr><th scope="row">Points per game</th><td>110.00</td><td>98.88</td></tr>
+            <tr><th scope="row">Point differential</th><td>+302.32</td><td>+1.60</td></tr>
+            <tr><th scope="row">All-time PPG rank</th><td>#3 / 202</td><td>#44 / 202</td></tr>
+            </tbody></table></div>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="Twenty-two meetings" hidden>
+        <p class="bowl-label">Head-to-head · 2010–2026</p>
+        <h2>22 GAMES.<br>NO ANSWERS.</h2>
+        <p class="bowl-copy">In Week 3, Randy won by 1.36. In Week 14, David won by 50.54.
+
+The regular-season series belongs to Randy, 11–10. The only playoff meeting belongs to David.
+
+Add them together. We have spent seventeen seasons achieving absolutely nothing.</p>
+        <div class="bowl-board">
+          <div class="bowl-box">
+            <h3>THE COMPLETE SERIES</h3>
+            <div class="bowl-tiebreak"><strong>11</strong><div>TIED<br>ALL GAMES</div><strong>11</strong></div>
+            <div id="bowl-h2h-grid" class="bowl-h2h-grid" aria-label="Chronological results of all 22 games"></div>
+            <div class="bowl-legend"><span><b>D</b> · David</span><span>Outlined · Busch Bowl XII</span><span><b>R</b> · Randy</span></div>
+          </div>
+          <div class="bowl-table-wrap"><table aria-label="2026 David versus Randy season series">
+            <thead><tr><th scope="col">2026 H2H</th><th scope="col">DAVID</th><th scope="col">RANDY</th></tr></thead><tbody>
+              <tr><th scope="row">Week 3</th><td>90.58</td><td class="bowl-win">91.94</td></tr>
+              <tr><th scope="row">Week 14</th><td class="bowl-win">128.38</td><td>77.84</td></tr>
+              <tr><th scope="row">Week 17</th><td>?</td><td>?</td></tr>
+            </tbody></table></div>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="Busch Bowl XII" hidden>
+        <p class="bowl-label">Flashback · 2021 · Busch Bowl XII</p>
+        <h2>THE REMATCH.</h2>
+        <p class="bowl-copy">Five years ago, #naughtyboydz beat The Metcalf Gala in Busch Bowl XII.
+
+Rashaad Penny scored 30.50. Amon-Ra St. Brown scored 27.40. Randy scored 110.18 and lost by 43.12.
+
+Travis Kelce was on Randy's team then. He is on Randy's team now.
+
+Some things change. Randy's tight end does not.</p>
+        <div class="bowl-board">
+          <div class="bowl-rematch">
+            <div><small>DAVID</small><strong class="bowl-win">153.30</strong><small>#naughtyboydz</small></div><span class="bowl-vs">FINAL</span>
+            <div><small>RANDY</small><strong>110.18</strong><small>The Metcalf Gala</small></div>
+          </div>
+          <p class="bowl-note">David's 153.30 is the second-highest single-week championship score in league history through 2025, behind Sh**e's 161.74 in 2020.</p>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="The pink tanks" hidden>
+        <p class="bowl-label">Championship dossier · Through 2025</p>
+        <h2>FIVE PINK TANKS.<br>ONE MORE HANGER.</h2>
+        <p class="bowl-copy">David has three titles from six trips to the final. His seventh trip comes one year after losing to Geoff.
+
+Randy has two titles from five trips. His sixth trip comes three years after beating CMSH in Busch Bowl XIV.
+
+David can become the first four-time champion. Randy can tie David and Sh**e with three. The existing pink tanks will not be accepted as collateral.</p>
+        <div class="bowl-board">
+          <div class="bowl-titles">
+            <div class="bowl-box"><h3>DAVID</h3><div class="bowl-title-num">3 <small>TITLES</small></div><div class="bowl-title-strip"><span class="bowl-tank">I · 2010</span><span class="bowl-tank">IV · 2013</span><span class="bowl-tank">XII · 2021</span></div><p class="bowl-note">3–3 in past finals · 7th appearance</p></div>
+            <div class="bowl-box"><h3>RANDY</h3><div class="bowl-title-num">2 <small>TITLES</small></div><div class="bowl-title-strip"><span class="bowl-tank">VIII · 2017</span><span class="bowl-tank">XIV · 2023</span></div><p class="bowl-note">2–3 in past finals · 6th appearance</p></div>
+          </div>
+          <div class="bowl-table-wrap"><table aria-label="David and Randy championship appearances">
+            <thead><tr><th scope="col">YEAR · BOWL</th><th scope="col">CHAMPION</th><th scope="col">RUNNER-UP</th><th scope="col">FINAL</th></tr></thead><tbody>
+              <tr><th scope="row">2010 · I</th><td>David</td><td>Vos</td><td>207–188</td></tr>
+              <tr><th scope="row">2012 · III</th><td>Matt</td><td>David</td><td>122.94–97.76</td></tr>
+              <tr><th scope="row">2013 · IV</th><td>David</td><td>Matt</td><td>113.34–87.04</td></tr>
+              <tr><th scope="row">2015 · VI</th><td>Sh**e</td><td>Randy</td><td>113.66–96.66</td></tr>
+              <tr><th scope="row">2017 · VIII</th><td>Randy</td><td>Matt</td><td>123.92–109.86</td></tr>
+              <tr><th scope="row">2018 · IX</th><td>Sh**e</td><td>Randy</td><td>114.66–113.16</td></tr>
+              <tr><th scope="row">2019 · X</th><td>Michele</td><td>David</td><td>122.36–105.86</td></tr>
+              <tr><th scope="row">2021 · XII</th><td class="bowl-table-highlight">David</td><td class="bowl-table-highlight">Randy</td><td>153.30–110.18</td></tr>
+              <tr><th scope="row">2023 · XIV</th><td>Randy</td><td>CMSH</td><td>93.00–87.52</td></tr>
+              <tr><th scope="row">2025 · XVI</th><td>Geoff</td><td>David</td><td>121.94–85.52</td></tr>
+            </tbody></table></div>
+          <p class="bowl-note">2010 was a two-week final. All other listed finals were single-week games.</p>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="Six-seed season" hidden>
+        <p class="bowl-label">The underdog's route</p>
+        <h2>BEWARE THE SIX SEED.</h2>
+        <p class="bowl-copy">The six seed has won twice: Matt in 2014 and Sh**e in 2015.
+
+Randy has already eliminated the three seed and the two seed. The one seed is all that remains.
+
+He has scored 106.80 and 106.74 in his two playoff games. A drop of 0.06.
+
+It would appear that Randy has learned to conserve energy.</p>
+        <div class="bowl-board bowl-grid2">
+          <div class="bowl-box"><h3>RANDY'S ROAD</h3>
+            <div class="bowl-stat is-winner"><span>QF · #3 Vos (88.00)</span><b class="bowl-val">106.80</b></div>
+            <div class="bowl-stat is-winner"><span>SF · #2 Matt (98.12)</span><b class="bowl-val">106.74</b></div>
+            <p class="bowl-note">Two 9–5 teams eliminated. One to go.</p>
+          </div>
+          <div class="bowl-box"><h3>DAVID'S ROAD</h3>
+            <div class="bowl-stat"><span>QF · Bye</span><b class="bowl-val">—</b></div>
+            <div class="bowl-stat is-winner"><span>SF · #4 CMSH (88.60)</span><b class="bowl-val">99.44</b></div>
+            <p class="bowl-note">One playoff game won. Six straight regular-season wins before the bye.</p>
+          </div>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="The matchup" hidden>
+        <p class="bowl-label">Week 17 · Championship matchup</p>
+        <h2>BURROW VS. CHASE.</h2>
+        <p class="bowl-copy">David starts Joe Burrow. Randy starts Ja'Marr Chase.
+
+A Burrow touchdown to Chase helps both of them. An innocent NFL play becomes a domestic dispute.
+
+David scored 100 or more ten times this season. Randy did it five times. Randy's advantage is that he has been playing championship-caliber football for two straight playoff games.
+
+Neither manager can afford to cheer for the wrong touchdown.</p>
+        <div class="bowl-board">
+          <div class="bowl-projections"><div><span>DAVID · ESPN</span><strong>106.30</strong></div><span>PROJECTED</span><div><span>RANDY · ESPN</span><strong>99.24</strong></div></div>
+          <div class="bowl-prob" aria-label="ESPN probability David 54 percent, Randy 46 percent"><span></span><span></span></div>
+          <div class="bowl-legend"><span><b>54%</b> DAVID</span><span><b>46%</b> RANDY</span></div>
+          <div class="bowl-grid2" style="margin-top:15px">
+            <div class="bowl-box"><h3>DAVID · CURRENT CORE</h3><p class="bowl-note">Joe Burrow · James Cook III · Josh Jacobs · CeeDee Lamb · Isaiah Likely</p></div>
+            <div class="bowl-box"><h3>RANDY · CURRENT CORE</h3><p class="bowl-note">Fernando Mendoza · Sean Tucker · Samaje Perine · Ja'Marr Chase · Travis Kelce</p></div>
+          </div>
+          <p class="bowl-note">ESPN lineup and projections as of Dec. 30, 2026. Lineups, injuries and projections may change before kickoff.</p>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="Parting shots: CMSH" hidden>
+        <p class="bowl-label">Parting shots · CMSH · Colston Creamery</p>
+        <h2>REQUEST DENIED.</h2>
+        <p class="bowl-copy">CMSH. Last week you requested a new ending.
+
+At 88.60, you led by 4.76 with Isaiah Likely left to play. He scored 15.60.
+
+David did not even need a hundred points this time.
+
+Four playoff Moss Bowls. Four defeats. A website documenting the entire thing, built by the losing party.
+
+Request for a new ending: denied. Error code 0–4.</p>
+        <div class="bowl-board">
+          <div class="bowl-box">
+            <h3>THE PLAYOFF MOSS BOWL FILE</h3>
+            <div class="bowl-losslist">
+              <div class="bowl-lossrow"><span>2010</span><span>Semifinal*</span><b>176.00</b><b>185.00</b></div>
+              <div class="bowl-lossrow"><span>2019</span><span>Semifinal</span><b>102.66</b><b>118.98</b></div>
+              <div class="bowl-lossrow"><span>2025</span><span>Semifinal</span><b>103.46</b><b>124.00</b></div>
+              <div class="bowl-lossrow current"><span>2026</span><span>Semifinal</span><b>88.60</b><b>99.44</b></div>
+            </div>
+            <p class="bowl-note">Scores: CMSH / David · *2010 was a two-week round.</p>
+          </div>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="Parting shots: Mung" hidden>
+        <p class="bowl-label">Parting shots · Matt · The Gibbsfather: Part Tuten</p>
+        <h2>YOUR SUBSCRIPTION<br>HAS RENEWED.</h2>
+        <p class="bowl-copy">Mung. In 2015 Randy beat you by 14.06. In 2017 Randy beat you by 14.06.
+
+This year he beat you by 8.62. Congratulations on negotiating a 38.69% discount. Cancellation is still unavailable.
+
+Samaje Perine scored 28.60 against you. Nico Collins and Hunter Henry combined for 3.00.
+
+You were 9–2. Three straight losses, a bye, and then Randy. The Gibbsfather: Part Tuten will not be renewed for a sequel.</p>
+        <div class="bowl-board">
+          <div class="bowl-box">
+            <h3>THE RANDY SUBSCRIPTION</h3>
+            <div class="bowl-losslist">
+              <div class="bowl-lossrow"><span>2015</span><span>Semifinal</span><b>79.18</b><b>93.24</b></div>
+              <div class="bowl-lossrow"><span>2017</span><span>Busch Bowl VIII</span><b>109.86</b><b>123.92</b></div>
+              <div class="bowl-lossrow current"><span>2026</span><span>Semifinal</span><b>98.12</b><b>106.74</b></div>
+            </div>
+            <p class="bowl-note">Scores: Matt / Randy · Lifetime championship-bracket record: 0–3.</p>
+          </div>
+        </div>
+      </article>
+      <article class="bowl-stage" data-chapter="The verdict" hidden>
+        <p class="bowl-label">Busch Bowl XVII · The verdict</p>
+        <h2>IT IS YOUR TURN.</h2>
+        <p class="bowl-copy">Pedrr's pick: David. The historic regular season and the Week 17 projection favor him. Barely.
+
+Randy has already removed two higher seeds. Their all-time series is dead even. I would not be particularly surprised if Randy won.
+
+Twenty-two games. Eleven each. For the first time since 2021, the winner also gets a pink tank.
+
+Naughtyboyzzz, cast your votes.</p>
+        <div class="bowl-board">
+          <div class="bowl-ballot" id="bowl-poll">
+            <h3>WHO WINS BUSCH BOWL XVII?</h3>
+            <p id="bowl-poll-status" role="status">Opening the ballot box…</p>
+            <form id="bowl-poll-form">
+              <div class="bowl-vote-choices">
+                <label><input type="radio" name="champion" value="david" required disabled> David</label>
+                <label><input type="radio" name="champion" value="randy" required disabled> Randy</label>
+              </div>
+              <button id="bowl-poll-submit" class="bowl-button" type="submit" disabled>[ CAST VOTE ]</button>
+            </form>
+            <div id="bowl-poll-results" aria-live="polite" hidden></div>
+            <button id="bowl-poll-retry" class="bowl-button" type="button" hidden>[ RETRY BALLOT BOX ]</button>
+          </div>
+          <button id="bowl-end-replay" class="bowl-button" type="button" style="margin-top:12px">[ REPLAY PREVIEW ]</button>
+          <p class="bowl-note">Sources: Pedrr master archive (2010–2025), official 2026 regular-season standings, ESPN Week 16 final results and Week 17 snapshot, Dec. 30, 2026. Head-to-head includes regular-season and championship-bracket games, not consolation.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="semifinals-preview-view" class="view" aria-label="Semi Finals Preview">
   <div class="preview-shell">
     <div class="preview-controls"><span id="preview-progress" role="status">PEDRR // SEMI FINALS</span><button id="preview-back" type="button">[ BACK ]</button><button id="preview-pause" type="button">[ PAUSE ]</button><button id="preview-next" type="button">[ NEXT ]</button><button id="preview-replay" type="button">[ REPLAY ]</button></div>
@@ -2517,5 +2793,6 @@ buildSite();
 </script>
 <script src="/season-preview.js"></script>
 <script src="/preview.js"></script>
+<script src="/bowl-preview.js"></script>
 </body>
 </html>
