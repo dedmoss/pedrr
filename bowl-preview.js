@@ -45,7 +45,7 @@
     const item = document.createElement("span");
     item.className = (d > r ? "david" : "randy") + (label ? " bowl-game" : "");
     item.textContent = d > r ? "D" : "R";
-    item.title = year + " · " + (label || ("Week " + week)) + " · David " + d.toFixed(2) + " – Randy " + r.toFixed(2);
+    item.title = year + " · " + (label || ("Week " + week)) + " · David " + Math.round(d) + " – Randy " + Math.round(r);
     item.setAttribute("aria-label", item.title);
     timeline.append(item);
   });
