@@ -14,7 +14,7 @@
   const track = document.getElementById("bowl-track");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 850px)");
-  const copy = stages.map(s => s.querySelector(".bowl-copy").textContent.trim());
+  const copy = stages.map(s => s.querySelector(".bowl-copy")?.textContent.trim() ?? "");
   const hash = "#busch-bowl-preview";
   let index = 0, cursor = 0, timer = null, running = false, readingAll = false;
   let phase = "idle", pending = null, deadline = 0, remaining = 0;
@@ -27,27 +27,6 @@
     btn.addEventListener("click", () => show(i, true));
     track.append(btn);
     return btn;
-  });
-  // All completed David–Randy meetings in chronological order, from the Pedrr archive + 2026 ESPN.
-  const series = [
-    [2010,4,111,76],[2010,11,94,123],[2011,2,106,57],[2012,9,93.04,98.36],
-    [2013,8,112.70,71.22],[2014,8,126.22,120.34],[2015,8,87.22,121.40],
-    [2016,8,98.92,99.68],[2017,8,72.80,68.62],[2018,11,107.74,131.12],
-    [2019,11,81.72,60.80],[2020,11,108.78,100.08],
-    [2021,6,112.32,92.38],[2021,17,153.30,110.18,"Busch Bowl XII"],
-    [2022,6,75.92,103.62],[2023,6,97.08,121.58],
-    [2024,2,80.20,89.56],[2024,13,124.26,118.06],
-    [2025,2,67.94,112.14],[2025,13,71,106.14],
-    [2026,3,90.58,91.94],[2026,14,128.38,77.84]
-  ];
-  const timeline = document.getElementById("bowl-h2h-grid");
-  series.forEach(([year, week, d, r, label]) => {
-    const item = document.createElement("span");
-    item.className = (d > r ? "david" : "randy") + (label ? " bowl-game" : "");
-    item.textContent = d > r ? "D" : "R";
-    item.title = year + " · " + (label || ("Week " + week)) + " · David " + Math.round(d) + " – Randy " + Math.round(r);
-    item.setAttribute("aria-label", item.title);
-    timeline.append(item);
   });
 
   function clear() { if (timer !== null) clearTimeout(timer); timer = null; }
@@ -72,7 +51,7 @@
   }
   function fullyReveal(i) {
     const p = stages[i].querySelector(".bowl-copy");
-    p.textContent = copy[i]; p.classList.remove("is-typing");
+    if (p) { p.textContent = copy[i]; p.classList.remove("is-typing"); }
     stages[i].querySelector(".bowl-board")?.classList.remove("is-unrevealed");
   }
   function stop() {
@@ -92,10 +71,9 @@
       return;
     }
     phase = "holding";
-    // Allow a little more time for historical score tables than for prose.
-    const rows = stages[index].querySelectorAll("tbody tr, .bowl-lossrow").length;
-    const board = stages[index].querySelector(".bowl-board");
-    const hold = rows >= 8 ? 22000 : rows > 2 ? 12500 : board ? 9000 : 4500;
+    const stage = stages[index];
+    const board = stage.querySelector(".bowl-board");
+    const hold = stage.classList.contains("bowl-cover") ? 4500 : board ? 10500 : 6500;
     schedule(() => show(index + 1, true), hold); update();
   }
   function step() {
@@ -105,11 +83,11 @@
     if (char === undefined) { finish(); return; }
     p.textContent = copy[index].slice(0, cursor);
     if (cursor >= copy[index].length) { finish(); return; }
-    let delay = 24 + cursor % 5 * 3;
+    let delay = 37 + cursor % 5 * 4;
     if (char === "." || char === "?" || char === "!") {
-      if (/\s/.test(copy[index][cursor] || "")) delay += 650;
-    } else if (char === "\n" && copy[index][cursor] === "\n") delay += 600;
-    else if (char === "," || char === ":" || char === ";") delay += 110;
+      if (/\s/.test(copy[index][cursor] || "")) delay += 950;
+    } else if (char === "\n" && copy[index][cursor] === "\n") delay += 1000;
+    else if (char === "," || char === ":" || char === ";") delay += 160;
     schedule(step, delay);
   }
   function show(i, resetScroll = false) {
@@ -117,20 +95,21 @@
     index = Math.max(0, Math.min(stages.length - 1, i));
     stages.forEach((stage, n) => {
       stage.hidden = n !== index;
-      stage.querySelector(".bowl-copy").classList.remove("is-typing");
+      stage.querySelector(".bowl-copy")?.classList.remove("is-typing");
       stage.querySelector(".bowl-board")?.classList.remove("is-unrevealed");
     });
     if (resetScroll) scrollToChapter();
     cursor = 0; phase = "typing"; running = !reduced.matches;
     const p = stages[index].querySelector(".bowl-copy");
-    p.textContent = "";
-    p.classList.add("is-typing");
+    if (p) { p.textContent = ""; p.classList.add("is-typing"); }
     stages[index].querySelector(".bowl-board")?.classList.add("is-unrevealed");
     if (reduced.matches) {
       fullyReveal(index); phase = "complete"; running = false; clear(); pending = null; update();
       if (index === stages.length - 1) loadPoll();
+    } else if (!p || !copy[index]) {
+      finish();
     } else {
-      schedule(step, 500); update();
+      schedule(step, 700); update();
     }
   }
   function showAll() {
