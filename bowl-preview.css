@@ -143,3 +143,10 @@ html.pink .bowl-prob > span:last-child { background:var(--strong); }
   .bowl-toolbar { position: sticky; top: 0; }
   .bowl-track { position: static; }
 }
+
+/* Title card: give the opening room, without the stats or narration. */
+.bowl-cover { align-items:center; text-align:center; gap:12px; min-height: min(690px, 74vh); }
+.bowl-cover > h1 { font-size:clamp(30px, 6vw, 68px); line-height:1.05; }
+.bowl-cover .bowl-copy { color:var(--secondary); font-size:clamp(19px, 3vw, 30px); font-weight:700; letter-spacing:.12em; }
+.bowl-readall .bowl-cover { min-height:0; }
+@media (max-width:850px) { .bowl-cover { min-height: min(480px, 62vh); } .bowl-readall .bowl-cover { min-height:0; } }
